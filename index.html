@@ -16183,5 +16183,71 @@ function calcPrintSheet() {
   initAutoSync();
 })();
 </script>
+  const editIdEl = document.getElementById('nf-id');
+        const editId = editIdEl ? editIdEl.value : '';
+        if (editId) {
+          const post = newsState.posts.find(p => p.id === editId);
+          if (post) post.attachments = JSON.parse(JSON.stringify(currentAttachments));
+        } else if (newsState.posts.length > 0 && currentAttachments.length > 0) {
+          if (!newsState.posts[0].attachments) {
+            newsState.posts[0].attachments = JSON.parse(JSON.stringify(currentAttachments));
+          }
+        }
+      }
+      origSaveNewsState.apply(this, arguments);
+      if (typeof window.safeSet === 'function' && typeof STORAGE_KEY !== 'undefined') {
+        try {
+          const cur = localStorage.getItem(STORAGE_KEY);
+          if (cur) window.safeSet(STORAGE_KEY, cur);
+        } catch (e) {}
+      }
+    };
+
+    // Hiển thị đính kèm trong cửa sổ Xem chi tiết bài viết
+    if (typeof window.openNewsViewModal === 'function') {
+      const origOpenView = window.openNewsViewModal;
+      window.openNewsViewModal = function(id) {
+        origOpenView.apply(this, arguments);
+        const viewModal = document.getElementById('news-view-modal');
+        if (!viewModal || typeof newsState === 'undefined') return;
+        const post = newsState.posts.find(p => p.id === id);
+        let mediaContainer = document.getElementById('nv-attachments-container');
+       if (!mediaContainer) {
+          mediaContainer = document.createElement('div');
+          mediaContainer.id = 'nv-attachments-container';
+          mediaContainer.style.cssText = 'margin-top:16px;padding-top:12px;border-top:1px solid #e5dccb;';
+          const metaEl = document.getElementById('nv-meta');
+          if (metaEl && metaEl.parentNode) {
+            metaEl.parentNode.appendChild(mediaContainer);
+          }
+        }
+        if (!post || !Array.isArray(post.attachments) || !post.attachments.length) {
+          mediaContainer.innerHTML = '';
+          return;
+        }
+        mediaContainer.innerHTML = post.attachments.map(att => {
+          if (att.type === 'image') {
+            return `<div style="margin-bottom:12px;"><img src="${att.url}" alt="${att.name}" style="max-width:100%;border-radius:8px;border:1px solid #ddd;display:block;"></div>`;
+          }
+          if (att.type === 'video') {
+            return `<div style="margin-bottom:12px;"><video src="${att.url}" controls style="max-width:100%;border-radius:8px;background:#000;"></video><div style="font-size:12px;color:#666;margin-top:2px;">🎬 ${att.name}</div></div>`;
+          }
+          if (att.type === 'embed_video' || att.type === 'embed_drive') {
+            return `<div style="margin-bottom:12px;"><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;border:1px solid #ddd;"><iframe src="${att.url}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div><div style="font-size:12px;color:#666;margin-top:4px;">🎬 ${att.name}</div></div>`;
+          }
+          if (att.type === 'file') {
+            return `<div style="margin-bottom:8px;"><a href="${att.url}" download="${att.name}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#f3ead8;color:#5c3a16;border:1px solid #cbb68d;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;">📥 Tải tệp đính kèm: ${att.name}</a></div>`;
+          }
+          return `<div style="margin-bottom:8px;"><a href="${att.url}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#f3ead8;color:#5c3a16;border:1px solid #cbb68d;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;">🔗 Mở liên kết đính kèm: ${att.name}</a></div>`;
+        }).join('');
+      };
+    }
+
+    console.log('[Trang Tin Gia Phả] Đã kích hoạt tính năng đính kèm Ảnh, Video, Tài liệu (Miễn phí).');
+  }
+
+  hookNewsFunctions();
+})();
+</script>
 </body>
 </html>
