@@ -16123,31 +16123,64 @@ function calcPrintSheet() {
     pointer-events: none !important;
   }
 </style>
-  <script>
-    (function(){
-  const originalSafeSet = window.safeSet;
-        window.safeSet = function(key, val) {
-          // Vẫn chạy lưu cục bộ như bình thường
-          originalSafeSet.apply(this, arguments);
+<script>
+(function() {
+  let isApplyingCloudUpdate = false;
+  let lastSyncedJson = null;
 
-          // Nếu là lưu dữ liệu chính (state) và không phải đang nhận từ mây về thì đẩy lên mây
-          if (!isApplyingCloudUpdate && typeof STORAGE_KEY !== 'undefined' && key === STORAGE_KEY) {
-            if (val !== lastSyncedJson) {
-              lastSyncedJson = val;
-              syncDocRef.set({
-                stateJson: val,
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-              }).then(() => {
-                console.log('[Đồng bộ Gia Phả] Đã đẩy thay đổi lên máy chủ thành công!');
-              }).catch((err) => {
-                console.error('[Đồng bộ Gia Phả] Lỗi khi đẩy dữ liệu lên mây:', err);
-              });
-            }
-          }
-        };
-      }
+  function initAutoSync() {
+    const db = (typeof ensureFirebaseDb === 'function') ? ensureFirebaseDb() : null;
+    if (!db || typeof STORAGE_KEY === 'undefined' || typeof window.safeSet !== 'function') {
+      setTimeout(initAutoSync, 500);
+      return;
     }
-  }, 500);
+
+    const syncDocRef = db.collection('giapha_sync').doc('main_state');
+
+    // 1. Lắng nghe dữ liệu mới từ máy chủ đẩy về
+    syncDocRef.onSnapshot(function(doc) {
+      if (!doc.exists) return;
+      const data = doc.data();
+      if (data && data.stateJson && data.stateJson !== lastSyncedJson) {
+        lastSyncedJson = data.stateJson;
+        isApplyingCloudUpdate = true;
+        try {
+          window.safeSet(STORAGE_KEY, data.stateJson);
+          if (typeof renderAll === 'function') renderAll();
+          console.log('[Đồng bộ Gia Phả] Đã cập nhật dữ liệu mới từ máy chủ.');
+        } catch (err) {
+          console.error('[Đồng bộ Gia Phả] Lỗi áp dụng dữ liệu:', err);
+        } finally {
+          isApplyingCloudUpdate = false;
+        }
+      }
+    }, function(err) {
+      console.error('[Đồng bộ Gia Phả] Lỗi lắng nghe máy chủ:', err);
+    });
+
+    // 2. Tự động đẩy thay đổi cục bộ lên máy chủ khi chỉnh sửa
+    const originalSafeSet = window.safeSet;
+    window.safeSet = function(key, val) {
+      originalSafeSet.apply(this, arguments);
+      if (!isApplyingCloudUpdate && key === STORAGE_KEY) {
+        if (val && val !== lastSyncedJson) {
+          lastSyncedJson = val;
+          syncDocRef.set({
+            stateJson: val,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }).then(function() {
+            console.log('[Đồng bộ Gia Phả] Đã đẩy thay đổi lên máy chủ thành công.');
+          }).catch(function(err) {
+            console.error('[Đồng bộ Gia Phả] Lỗi khi đẩy dữ liệu:', err);
+          });
+        }
+      }
+    };
+
+    console.log('[Đồng bộ Gia Phả] Hệ thống đồng bộ tự động đã sẵn sàng.');
+  }
+
+  initAutoSync();
 })();
 </script>
 </body>
