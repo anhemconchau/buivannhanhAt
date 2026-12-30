@@ -16183,36 +16183,7 @@ function calcPrintSheet() {
   initAutoSync();
 })();
 </script>
-  const editIdEl = document.getElementById('nf-id');
-        const editId = editIdEl ? editIdEl.value : '';
-        if (editId) {
-          const post = newsState.posts.find(p => p.id === editId);
-          if (post) post.attachments = JSON.parse(JSON.stringify(currentAttachments));
-        } else if (newsState.posts.length > 0 && currentAttachments.length > 0) {
-          if (!newsState.posts[0].attachments) {
-            newsState.posts[0].attachments = JSON.parse(JSON.stringify(currentAttachments));
-          }
-        }
-      }
-      origSaveNewsState.apply(this, arguments);
-      if (typeof window.safeSet === 'function' && typeof STORAGE_KEY !== 'undefined') {
-        try {
-          const cur = localStorage.getItem(STORAGE_KEY);
-          if (cur) window.safeSet(STORAGE_KEY, cur);
-        } catch (e) {}
-      }
-    };
-
-    // Hiển thị đính kèm trong cửa sổ Xem chi tiết bài viết
-    if (typeof window.openNewsViewModal === 'function') {
-      const origOpenView = window.openNewsViewModal;
-      window.openNewsViewModal = function(id) {
-        origOpenView.apply(this, arguments);
-        const viewModal = document.getElementById('news-view-modal');
-        if (!viewModal || typeof newsState === 'undefined') return;
-        const post = newsState.posts.find(p => p.id === id);
-        let mediaContainer = document.getElementById('nv-attachments-container');
-       if (!mediaContainer) {
+ if (!mediaContainer) {
           mediaContainer = document.createElement('div');
           mediaContainer.id = 'nv-attachments-container';
           mediaContainer.style.cssText = 'margin-top:16px;padding-top:12px;border-top:1px solid #e5dccb;';
