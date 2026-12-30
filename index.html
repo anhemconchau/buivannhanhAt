@@ -16122,6 +16122,31 @@ function calcPrintSheet() {
     opacity: 0 !important;
     pointer-events: none !important;
   }
-</style> 
+</style>
+  const originalSafeSet = window.safeSet;
+        window.safeSet = function(key, val) {
+          // Vẫn chạy lưu cục bộ như bình thường
+          originalSafeSet.apply(this, arguments);
+
+          // Nếu là lưu dữ liệu chính (state) và không phải đang nhận từ mây về thì đẩy lên mây
+          if (!isApplyingCloudUpdate && typeof STORAGE_KEY !== 'undefined' && key === STORAGE_KEY) {
+            if (val !== lastSyncedJson) {
+              lastSyncedJson = val;
+              syncDocRef.set({
+                stateJson: val,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              }).then(() => {
+                console.log('[Đồng bộ Gia Phả] Đã đẩy thay đổi lên máy chủ thành công!');
+              }).catch((err) => {
+                console.error('[Đồng bộ Gia Phả] Lỗi khi đẩy dữ liệu lên mây:', err);
+              });
+            }
+          }
+        };
+      }
+    }
+  }, 500);
+})();
+</script>
 </body>
 </html>
