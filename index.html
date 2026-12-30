@@ -2494,6 +2494,573 @@ select.sheet-inp {
   .gp-msg { max-width: 92%; }
 }
 
+
+/* === REFINED 2-TIER HEADER & 11-TAB NAVIGATION === */
+.wrap {
+  max-width: 1360px !important;
+}
+.topbar-inner {
+  max-width: 1360px !important;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  padding: 10px 16px 8px !important;
+}
+@media (min-width: 900px) {
+  .topbar-inner {
+    padding: 10px 18px 0 !important;
+  }
+  .desktop-nav {
+    display: flex !important;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(237, 208, 135, 0.35) transparent;
+    gap: 2px;
+    padding: 6px 0 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 2px;
+  }
+  .desktop-nav::-webkit-scrollbar { height: 4px; }
+  .desktop-nav::-webkit-scrollbar-thumb { background: rgba(237, 208, 135, 0.38); border-radius: 4px; }
+  .desk-tab {
+    padding: 7px 11px !important;
+    font-size: 0.81rem !important;
+    border-radius: 9px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .desk-tab.active {
+    background: linear-gradient(180deg, rgba(212, 164, 63, 0.28), rgba(212, 164, 63, 0.16)) !important;
+    border-color: rgba(237, 208, 135, 0.72) !important;
+    color: #FFF6DD !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+  .desk-tab-badge {
+    font-size: 0.64rem;
+    font-weight: 800;
+    background: #E8C06A;
+    color: #3E0B07;
+    padding: 1px 5px;
+    border-radius: 99px;
+    line-height: 1.25;
+  }
+}
+.bottom-nav {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 0;
+}
+.bottom-nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex: 0 0 auto !important;
+  min-width: 66px !important;
+  padding: 7px 6px 9px !important;
+  border-top: 2px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-btn.active {
+  border-top-color: var(--crimson-800);
+  background: #FFF6E4 !important;
+}
+.hero-quick-shortcuts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.btn-new-chip {
+  border-color: var(--gold-500) !important;
+  background: #FFF9EB !important;
+  color: var(--crimson-900) !important;
+  font-weight: 700 !important;
+}
+.btn-new-chip:hover {
+  background: #FDF0CF !important;
+}
+
+/* === TAB: TRANG TIN (FAMILY NEWS) === */
+.news-hero {
+  background: linear-gradient(135deg, #58120B 0%, #7C1B12 58%, #9B281B 100%);
+  color: #FFF8EA;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(237, 208, 135, 0.35);
+  box-shadow: 0 8px 24px rgba(58, 14, 10, 0.18);
+}
+.news-hero h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  margin: 0 0 4px;
+  color: #FFEBB7;
+}
+.news-hero p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #F4E6C8;
+}
+.news-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 700px) {
+  .news-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.news-stat-card {
+  background: var(--card, #FFFDF8);
+  border: 1px solid var(--border, #DFCFAE);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.news-stat-val {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--crimson-900, #5A120B);
+  line-height: 1.1;
+}
+.news-stat-lbl {
+  font-size: 0.77rem;
+  color: var(--ink-500, #6D5B4B);
+  margin-top: 3px;
+}
+.news-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.news-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.news-chip {
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong, #CEB88E);
+  background: #FFFDF8;
+  color: var(--ink-700, #4A3828);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.news-chip:hover { border-color: var(--crimson-700, #8A2117); color: var(--crimson-800, #6B170F); }
+.news-chip.active {
+  background: var(--crimson-800, #6B170F);
+  border-color: var(--crimson-800, #6B170F);
+  color: #FFF7E4;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.news-card {
+  background: #FFFDF8;
+  border: 1px solid var(--border, #DFCFAE);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 3px 12px rgba(56, 30, 12, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.news-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(56, 30, 12, 0.11);
+}
+.news-card.pinned {
+  border-color: var(--gold-500, #C99732);
+  box-shadow: 0 4px 16px rgba(180, 130, 30, 0.14);
+}
+.news-card-banner {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(90deg, #FDF4E1, #F9E9C6);
+  border-bottom: 1px solid var(--border, #DFCFAE);
+}
+.news-card.pinned .news-card-banner {
+  background: linear-gradient(90deg, #6C1710, #8D2419);
+  color: #FFF5DD;
+}
+.news-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #6B170F;
+}
+.news-pin-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFE49E;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.news-card-body {
+  padding: 14px 15px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.news-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--crimson-950, #3B0B07);
+  margin: 0 0 6px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.news-card-title:hover { color: var(--crimson-700, #8D2419); text-decoration: underline; }
+.news-card-meta {
+  font-size: 0.75rem;
+  color: var(--ink-500, #7A6754);
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.news-card-summary {
+  font-size: 0.86rem;
+  color: var(--ink-700, #3F3024);
+  line-height: 1.5;
+  margin: 0 0 12px;
+  flex: 1;
+}
+.news-card-foot {
+  padding: 9px 14px;
+  border-top: 1px dashed var(--border, #DFCFAE);
+  background: #FAF5EA;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.news-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #DFCFAE;
+  background: #FFFDF8;
+  color: #6B170F;
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.news-like-btn.liked { background: #FBEAEA; border-color: #C96666; }
+
+/* === TAB: TRANG TÍNH (EXCEL-LIKE SPREADSHEET) === */
+.calc-shell {
+  background: #FFFDF8;
+  border: 1px solid var(--border-strong, #CEB88E);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(45, 22, 8, 0.09);
+}
+.calc-header {
+  background: linear-gradient(90deg, #1E5A37 0%, #246D42 60%, #1F5B38 100%);
+  color: #F4FFF7;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.calc-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.calc-ribbon {
+  background: #F4F1EA;
+  border-bottom: 1px solid #D8CEBC;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.calc-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 7px;
+  border-right: 1px solid #D5CBB7;
+}
+.calc-grp:last-child { border-right: none; padding-right: 0; }
+.calc-tool-btn {
+  height: 29px;
+  min-width: 29px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid #D2C7B4;
+  background: #FFFFFF;
+  color: #2E241C;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.12s ease;
+}
+.calc-tool-btn:hover { background: #E9F4EC; border-color: #2D7A4D; color: #164A2C; }
+.calc-tool-btn.active { background: #D7EFE0; border-color: #1F6B3E; color: #134427; font-weight: 800; }
+.calc-tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.calc-fx-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid #D5CBB7;
+  height: 36px;
+}
+.calc-cell-addr {
+  width: 68px;
+  height: 100%;
+  border-right: 1px solid #D5CBB7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.84rem;
+  color: #1E5A37;
+  background: #F9F7F2;
+  flex-shrink: 0;
+}
+.calc-fx-lbl {
+  width: 34px;
+  height: 100%;
+  border-right: 1px solid #E5DFD3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #6B5C4E;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.calc-fx-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  color: #1E1915;
+  background: #FFFFFF;
+}
+.calc-fx-input:focus { background: #FBFFFC; }
+.calc-grid-wrap {
+  overflow: auto;
+  max-height: 60vh;
+  min-height: 360px;
+  position: relative;
+  background: #FFFFFF;
+}
+.calc-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.83rem;
+}
+.calc-table th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #F1EFEA;
+  border-right: 1px solid #D4CCC0;
+  border-bottom: 1px solid #C8BFA9;
+  color: #4E4337;
+  font-weight: 700;
+  font-size: 0.76rem;
+  height: 26px;
+  padding: 0;
+  text-align: center;
+}
+.calc-table th.calc-corner {
+  left: 0;
+  z-index: 6;
+  width: 44px;
+  min-width: 44px;
+  background: #E8E3D9;
+}
+.calc-table th.col-sel {
+  background: #D6ECE0;
+  color: #164A2C;
+  border-bottom: 2px solid #1E6B3D;
+}
+.calc-table td.row-hdr {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  width: 44px;
+  min-width: 44px;
+  background: #F1EFEA;
+  border-right: 1px solid #C8BFA9;
+  border-bottom: 1px solid #D4CCC0;
+  color: #4E4337;
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-align: center;
+  padding: 0;
+}
+.calc-table td.row-hdr.row-sel {
+  background: #D6ECE0;
+  color: #164A2C;
+  border-right: 2px solid #1E6B3D;
+}
+.calc-table td.c-cell {
+  border-right: 1px solid #E3DDD3;
+  border-bottom: 1px solid #E3DDD3;
+  height: 28px;
+  min-width: 108px;
+  max-width: 260px;
+  padding: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: cell;
+  position: relative;
+  vertical-align: middle;
+  color: #1E1915;
+  background: #FFFFFF;
+}
+.calc-table td.c-cell.in-range {
+  background: rgba(30, 107, 61, 0.11) !important;
+}
+.calc-table td.c-cell.active-cell {
+  outline: 2px solid #1E6B3D;
+  outline-offset: -2px;
+  z-index: 2;
+  background: #FFFFFF !important;
+}
+.calc-table td.c-cell.err-cell {
+  color: #B42318 !important;
+  font-weight: 700;
+  background: #FEF3F2 !important;
+}
+.calc-cell-editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #1E6B3D;
+  outline: none;
+  padding: 0 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.83rem;
+  background: #FFFFFF;
+  color: #111;
+  z-index: 5;
+  box-sizing: border-box;
+}
+.calc-sheets-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #F4F1EA;
+  border-top: 1px solid #D5CBB7;
+  flex-wrap: wrap;
+}
+.calc-sheet-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  flex: 1;
+}
+.calc-sheet-tab {
+  border: 1px solid #CFC4B1;
+  background: #EAE5DC;
+  color: #493D32;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 7px 7px 3px 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.calc-sheet-tab.active {
+  background: #FFFFFF;
+  color: #1B5E38;
+  border-color: #1E6B3D;
+  font-weight: 800;
+  box-shadow: 0 -1px 0 #1E6B3D inset;
+}
+.calc-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.77rem;
+  color: #3D342C;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.calc-status-pill {
+  background: #FFFFFF;
+  border: 1px solid #D8CEBC;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.calc-help-bar {
+  padding: 8px 12px;
+  font-size: 0.76rem;
+  color: #5C4F43;
+  background: #FCF9F2;
+  border-top: 1px solid #EAE2D3;
+}
+@media print {
+  body.printing-calc .topbar,
+  body.printing-calc .bottom-nav,
+  body.printing-calc .calc-ribbon,
+  body.printing-calc .calc-fx-bar,
+  body.printing-calc .calc-sheets-bar,
+  body.printing-calc .calc-help-bar,
+  body.printing-calc .no-print { display: none !important; }
+  body.printing-calc .calc-grid-wrap { max-height: none !important; overflow: visible !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2509,15 +3076,17 @@ select.sheet-inp {
     </div>
 
     <nav class="desktop-nav" aria-label="Điều hướng chính">
-      <button class="desk-tab active" data-sec="overview" onclick="switchSec('overview')">Tổng quan</button>
-      <button class="desk-tab" data-sec="tree" onclick="switchSec('tree')">Phả đồ</button>
-      <button class="desk-tab" data-sec="blank" onclick="switchSec('blank')">Nhánh</button>
-      <button class="desk-tab" data-sec="members" onclick="switchSec('members')">Hồ sơ</button>
-      <button class="desk-tab" data-sec="audit" onclick="switchSec('audit')">Rà soát</button>
-      <button class="desk-tab" data-sec="print" onclick="switchSec('print')">Lịch giỗ &amp; Phả ký</button>
-      <button class="desk-tab" data-sec="lunar" onclick="switchSec('lunar')">Vạn niên &amp; Bài cúng</button>
-      <button class="desk-tab" data-sec="chat" onclick="switchSec('chat')">Phòng chat</button>
-      <button class="desk-tab" data-sec="settings" onclick="switchSec('settings')">Quản trị</button>
+      <button class="desk-tab active" data-sec="overview" onclick="switchSec('overview')">🏛️ Tổng quan</button>
+      <button class="desk-tab" data-sec="news" onclick="switchSec('news')">📰 Trang tin <span class="desk-tab-badge">Mới</span></button>
+      <button class="desk-tab" data-sec="tree" onclick="switchSec('tree')">🌳 Phả đồ</button>
+      <button class="desk-tab" data-sec="blank" onclick="switchSec('blank')">🌿 Nhánh</button>
+      <button class="desk-tab" data-sec="members" onclick="switchSec('members')">👥 Hồ sơ</button>
+      <button class="desk-tab" data-sec="calc" onclick="switchSec('calc')">📊 Trang tính <span class="desk-tab-badge">Mới</span></button>
+      <button class="desk-tab" data-sec="audit" onclick="switchSec('audit')">🔍 Rà soát</button>
+      <button class="desk-tab" data-sec="print" onclick="switchSec('print')">🕯️ Lịch giỗ &amp; Phả ký</button>
+      <button class="desk-tab" data-sec="lunar" onclick="switchSec('lunar')">📅 Vạn niên &amp; Bài cúng</button>
+      <button class="desk-tab" data-sec="chat" onclick="switchSec('chat')">💬 Phòng chat</button>
+      <button class="desk-tab" data-sec="settings" onclick="switchSec('settings')">⚙️ Quản trị</button>
     </nav>
 
     <div class="topbar-actions">
@@ -2556,7 +3125,9 @@ select.sheet-inp {
             <input id="quick-search" class="input" placeholder="VD: Bui Van Son, #153..." onkeydown="if(event.key==='Enter') runQuickSearch()">
             <button class="btn btn-sm" onclick="runQuickSearch()">Tìm</button>
           </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+          <div class="hero-quick-shortcuts">
+            <button class="btn btn-outline btn-xs btn-new-chip" onclick="switchSec('news')">📰 Trang tin họ</button>
+            <button class="btn btn-outline btn-xs btn-new-chip" onclick="switchSec('calc')">📊 Trang tính Excel</button>
             <button class="btn btn-outline btn-xs" onclick="switchSec('tree')">🌳 Xem phả đồ</button>
             <button class="btn btn-outline btn-xs" onclick="switchSec('blank')">🌿 Nhánh</button>
             <button class="btn btn-outline btn-xs" onclick="switchSec('audit')">🔍 Rà soát STT</button>
@@ -3161,19 +3732,246 @@ select.sheet-inp {
       </div>
     </div>
   </section>
+  <!-- TAB MỚI: TRANG TIN DÒNG HỌ -->
+  <section id="sec-news" class="section">
+    <div class="news-hero">
+      <div>
+        <h2>📰 Trang tin &amp; Thông báo Dòng họ</h2>
+        <p>Nơi đăng tải tin tức, thông báo lễ tế tổ, việc họ, tin vui con cháu và khuyến học — lưu tự động trên thiết bị.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="openNewsModal()">+ Đăng tin mới</button>
+      </div>
+    </div>
+
+    <div class="news-stats" id="news-stats"></div>
+
+    <div class="card" style="padding:12px 14px; margin-bottom:14px;">
+      <div class="news-toolbar" style="margin-bottom:0;">
+        <div class="news-chips" id="news-cat-chips"></div>
+        <div style="display:flex; gap:8px; align-items:center; flex:1; min-width:220px; max-width:340px;">
+          <input id="news-search" class="input" placeholder="Tìm tiêu đề, nội dung, người đăng..." oninput="renderNews()">
+        </div>
+      </div>
+    </div>
+
+    <div id="news-grid" class="news-grid"></div>
+  </section>
+
+  <!-- TAB MỚI: TRANG TÍNH KIỂU EXCEL -->
+  <section id="sec-calc" class="section">
+    <div class="calc-shell">
+      <div class="calc-header">
+        <div class="calc-title">
+          <span>📊</span>
+          <span>Trang tính tính toán (Kiểu Excel)</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-gold btn-sm" onclick="calcAddSheet()">+ Trang mới</button>
+          <button class="btn btn-ghost btn-sm" onclick="calcImportCsvPrompt()">📥 Nhập CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="calcExportCsv()">📤 Xuất CSV</button>
+          <button class="btn btn-ghost btn-sm" onclick="calcPrintSheet()">🖨️ In bảng</button>
+        </div>
+      </div>
+
+      <div class="calc-ribbon">
+        <div class="calc-grp">
+          <button class="calc-tool-btn" id="calc-btn-undo" onclick="calcUndo()" title="Hoàn tác (Ctrl+Z)">↩</button>
+          <button class="calc-tool-btn" id="calc-btn-redo" onclick="calcRedo()" title="Làm lại (Ctrl+Y)">↪</button>
+        </div>
+        <div class="calc-grp">
+          <button class="calc-tool-btn" onclick="calcInsertFunc('SUM')" title="Tính tổng vùng chọn">∑ SUM</button>
+          <button class="calc-tool-btn" onclick="calcInsertFunc('AVERAGE')" title="Trung bình cộng">AVG</button>
+          <button class="calc-tool-btn" onclick="calcInsertFunc('MIN')" title="Giá trị nhỏ nhất">MIN</button>
+          <button class="calc-tool-btn" onclick="calcInsertFunc('MAX')" title="Giá trị lớn nhất">MAX</button>
+          <button class="calc-tool-btn" onclick="calcInsertFunc('COUNT')" title="Đếm ô có số">COUNT</button>
+          <button class="calc-tool-btn" onclick="calcInsertFunc('IF')" title="Điều kiện IF">IF</button>
+        </div>
+        <div class="calc-grp">
+          <button class="calc-tool-btn" id="calc-fmt-bold" onclick="calcToggleStyle('bold')" title="In đậm"><b>B</b></button>
+          <button class="calc-tool-btn" id="calc-fmt-italic" onclick="calcToggleStyle('italic')" title="In nghiêng"><i>I</i></button>
+          <button class="calc-tool-btn" onclick="calcSetAlign('left')" title="Căn trái">⯇</button>
+          <button class="calc-tool-btn" onclick="calcSetAlign('center')" title="Căn giữa">≡</button>
+          <button class="calc-tool-btn" onclick="calcSetAlign('right')" title="Căn phải">⯈</button>
+        </div>
+        <div class="calc-grp">
+          <select id="calc-num-fmt" class="input" style="height:29px; padding:0 6px; font-size:0.78rem; width:auto;" onchange="calcSetNumFmt(this.value)" title="Định dạng số">
+            <option value="general">Định dạng: Chung</option>
+            <option value="vnd">Tiền tệ: VNĐ (₫)</option>
+            <option value="number">Số: 1,234.56</option>
+            <option value="percent">Phần trăm: %</option>
+          </select>
+          <select id="calc-bg-fmt" class="input" style="height:29px; padding:0 6px; font-size:0.78rem; width:auto;" onchange="calcSetBg(this.value)" title="Màu nền ô">
+            <option value="">Màu nền...</option>
+            <option value="#FFFFFF">Trắng</option>
+            <option value="#FEF3C7">Vàng kem</option>
+            <option value="#DCFCE7">Xanh lá nhạt</option>
+            <option value="#DBEAFE">Xanh dương nhạt</option>
+            <option value="#FEE2E2">Hồng nhạt</option>
+            <option value="#F3F4F6">Xám nhạt</option>
+          </select>
+        </div>
+        <div class="calc-grp">
+          <button class="calc-tool-btn" onclick="calcAddRow()">+ Hàng</button>
+          <button class="calc-tool-btn" onclick="calcAddCol()">+ Cột</button>
+          <button class="calc-tool-btn" onclick="calcClearSelection()" title="Xóa nội dung ô chọn">🧹 Xóa ô</button>
+          <button class="calc-tool-btn" onclick="calcDeleteCurrentRow()" title="Xóa hàng hiện tại">− Hàng</button>
+        </div>
+      </div>
+
+      <div class="calc-fx-bar">
+        <div class="calc-cell-addr" id="calc-cell-addr">A1</div>
+        <div class="calc-fx-lbl">fx</div>
+        <input id="calc-fx-input" class="calc-fx-input" placeholder="Nhập số, chữ hoặc công thức (VD: =SUM(C4:C10), =A1*B1, =IF(E1>0,&quot;Dư&quot;,&quot;Thiếu&quot;))"
+          onkeydown="calcFxKeyDown(event)" oninput="calcFxInput(event)">
+      </div>
+
+      <div class="calc-grid-wrap" id="calc-grid-wrap">
+        <table class="calc-table" id="calc-table"></table>
+      </div>
+
+      <div class="calc-sheets-bar">
+        <div class="calc-sheet-tabs" id="calc-sheet-tabs"></div>
+        <div style="display:flex; gap:4px; align-items:center;">
+          <button class="calc-tool-btn" onclick="calcRenameSheet()" title="Đổi tên trang tính">✏️ Đổi tên</button>
+          <button class="calc-tool-btn" onclick="calcDuplicateSheet()" title="Nhân bản trang tính">⧉ Nhân bản</button>
+          <button class="calc-tool-btn" onclick="calcDeleteSheet()" title="Xóa trang tính hiện tại" style="color:#B42318;">🗑</button>
+        </div>
+        <div class="calc-status-bar" id="calc-status-bar"></div>
+      </div>
+
+      <div class="calc-help-bar">
+        💡 <b>Mẹo sử dụng:</b> Bấm đúp hoặc gõ trực tiếp vào ô để nhập · Dùng <code>Shift + Click</code> để chọn vùng · Hỗ trợ công thức: <code>=SUM</code>, <code>=AVERAGE</code>, <code>=MIN</code>, <code>=MAX</code>, <code>=COUNT</code>, <code>=COUNTA</code>, <code>=MEDIAN</code>, <code>=IF</code>, <code>=ROUND</code>, <code>=ABS</code>, <code>=SQRT</code>, <code>=SUMIF</code>, <code>=COUNTIF</code>, phép toán <code>+ - * / ^ ( )</code> · Tự động lưu trên máy.
+      </div>
+    </div>
+    <input type="file" id="calc-csv-file" accept=".csv,text/csv" style="display:none" onchange="calcHandleCsvFile(event)">
+  </section>
+
 </main>
 
 <nav class="bottom-nav" aria-label="Điều hướng di động">
   <button class="nav-btn active" data-sec="overview" onclick="switchSec('overview')"><span class="nav-ico">🏛️</span><span>Tổng quan</span></button>
+  <button class="nav-btn" data-sec="news" onclick="switchSec('news')"><span class="nav-ico">📰</span><span>Trang tin</span></button>
   <button class="nav-btn" data-sec="tree" onclick="switchSec('tree')"><span class="nav-ico">🌳</span><span>Phả đồ</span></button>
   <button class="nav-btn" data-sec="blank" onclick="switchSec('blank')"><span class="nav-ico">🌿</span><span>Nhánh</span></button>
   <button class="nav-btn" data-sec="members" onclick="switchSec('members')"><span class="nav-ico">👥</span><span>Hồ sơ</span></button>
+  <button class="nav-btn" data-sec="calc" onclick="switchSec('calc')"><span class="nav-ico">📊</span><span>Trang tính</span></button>
   <button class="nav-btn" data-sec="audit" onclick="switchSec('audit')"><span class="nav-ico">🔍</span><span>Rà soát</span></button>
   <button class="nav-btn" data-sec="print" onclick="switchSec('print')"><span class="nav-ico">🕯️</span><span>Giỗ/In</span></button>
   <button class="nav-btn" data-sec="lunar" onclick="switchSec('lunar')"><span class="nav-ico">📅</span><span>Vạn niên</span></button>
   <button class="nav-btn" data-sec="chat" onclick="switchSec('chat')"><span class="nav-ico">💬</span><span>Chat</span></button>
   <button class="nav-btn" data-sec="settings" onclick="switchSec('settings')"><span class="nav-ico">⚙️</span><span>Quản trị</span></button>
 </nav>
+
+
+<!-- MODAL ĐĂNG / SỬA BÀI VIẾT TRANG TIN -->
+<div id="news-modal" class="modal" onclick="if(event.target===this) closeModal('news-modal')">
+  <div class="modal-box" style="max-width:640px;">
+    <div class="card-head" style="margin-bottom:10px;">
+      <div class="card-title" id="news-modal-title">Đăng tin mới</div>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('news-modal')">Đóng</button>
+    </div>
+    <input type="hidden" id="nf-id">
+    <div class="form-grid">
+      <div class="full">
+        <label class="lbl">Tiêu đề bài viết *</label>
+        <input id="nf-title" class="input" placeholder="VD: Thông báo họp mặt đầu Xuân Nhánh Ất...">
+      </div>
+      <div>
+        <label class="lbl">Chuyên mục</label>
+        <select id="nf-category" class="input">
+          <option value="Thông báo">Thông báo</option>
+          <option value="Việc họ">Việc họ</option>
+          <option value="Tin vui">Tin vui</option>
+          <option value="Khuyến học">Khuyến học</option>
+          <option value="Tưởng nhớ">Tưởng nhớ</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Biểu tượng</label>
+        <select id="nf-icon" class="input">
+          <option value="📢">📢 Thông báo</option>
+          <option value="🪔">🪔 Lễ hội / Tế tổ</option>
+          <option value="🎉">🎉 Tin vui</option>
+          <option value="🎓">🎓 Khuyến học</option>
+          <option value="📜">📜 Gia phả</option>
+          <option value="💰">💰 Quỹ họ</option>
+          <option value="🕯️">🕯️ Tưởng nhớ</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Người đăng</label>
+        <input id="nf-author" class="input" placeholder="VD: Ban liên lạc Nhánh Ất">
+      </div>
+      <div>
+        <label class="lbl">Chi / Nhánh</label>
+        <input id="nf-branch" class="input" placeholder="VD: Nhánh Ất — Bắc Thai">
+      </div>
+      <div>
+        <label class="lbl">Ngày đăng</label>
+        <input id="nf-date" type="date" class="input">
+      </div>
+      <div style="display:flex; align-items:flex-end; padding-bottom:6px;">
+        <label style="display:flex; align-items:center; gap:7px; cursor:pointer; font-size:0.86rem; font-weight:700; color:var(--crimson-900);">
+          <input id="nf-pinned" type="checkbox" style="width:16px; height:16px;">
+          📌 Ghim lên đầu trang tin
+        </label>
+      </div>
+      <div class="full">
+        <label class="lbl">Tóm tắt ngắn</label>
+        <input id="nf-summary" class="input" placeholder="Tóm tắt 1–2 câu hiển thị trên thẻ tin...">
+      </div>
+      <div class="full">
+        <label class="lbl">Nội dung chi tiết *</label>
+        <textarea id="nf-content" class="input" rows="6" placeholder="Nhập nội dung thông báo, thời gian, địa điểm, người liên hệ..."></textarea>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn btn-outline" onclick="closeModal('news-modal')">Hủy</button>
+      <button class="btn btn-gold" onclick="saveNewsPost()">💾 Lưu bài viết</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL XEM CHI TIẾT BÀI VIẾT TRANG TIN -->
+<div id="news-view-modal" class="modal" onclick="if(event.target===this) closeModal('news-view-modal')">
+  <div class="modal-box" style="max-width:680px;">
+    <div class="card-head" style="margin-bottom:8px;">
+      <div id="nv-badge" class="news-cat-badge"></div>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('news-view-modal')">Đóng</button>
+    </div>
+    <h2 id="nv-title" style="font-family:var(--font-serif); color:var(--crimson-950); margin:6px 0 8px; line-height:1.35;"></h2>
+    <div id="nv-meta" class="news-card-meta" style="margin-bottom:12px;"></div>
+    <div id="nv-content" style="white-space:pre-line; line-height:1.68; font-size:0.94rem; color:#2E231B; background:#FCF9F2; border:1px solid #E5DAC4; border-radius:10px; padding:14px 16px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:14px; flex-wrap:wrap;">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="news-like-btn" id="nv-like-btn">❤️ <span id="nv-like-cnt">0</span></button>
+        <button class="btn btn-sm btn-outline" id="nv-copy-btn">📋 Sao chép gửi Zalo</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-outline" id="nv-pin-btn">📌 Ghim</button>
+        <button class="btn btn-sm btn-outline" id="nv-edit-btn">✏️ Sửa</button>
+        <button class="btn btn-sm btn-danger" id="nv-del-btn">Xóa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL ĐỔI TÊN TRANG TÍNH -->
+<div id="calc-rename-modal" class="modal" onclick="if(event.target===this) closeModal('calc-rename-modal')">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="card-head" style="margin-bottom:10px;">
+      <div class="card-title">Đổi tên trang tính</div>
+      <button class="btn btn-sm btn-outline" onclick="closeModal('calc-rename-modal')">Đóng</button>
+    </div>
+    <input id="calc-rename-input" class="input" placeholder="Nhập tên trang tính..." onkeydown="if(event.key==='Enter') calcConfirmRenameSheet()">
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('calc-rename-modal')">Hủy</button>
+      <button class="btn btn-gold btn-sm" onclick="calcConfirmRenameSheet()">Lưu tên</button>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL CHI TIẾT THÀNH VIÊN -->
 <div id="detail-modal" class="modal" onclick="if(event.target===this) closeModal('detail-modal')">
@@ -8652,6 +9450,10 @@ function saveState(msg) {
 }
 
 function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
 function escJs(s) {
   return String(s ?? '')
     .replace(/\\/g, '\\\\')
@@ -8663,10 +9465,6 @@ function escJs(s) {
 }
 function safeText(s) {
   return esc(s);
-}
-  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[m]));
 }
 
 function norm(s) {
@@ -8703,16 +9501,24 @@ function askConfirm(title, message, onOk) {
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
 function switchSec(id) {
+  const target = document.getElementById('sec-' + id);
+  if (!target) return;
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById('sec-' + id).classList.add('active');
+  target.classList.add('active');
   document.querySelectorAll('[data-sec]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.sec === id);
+    const isAct = btn.dataset.sec === id;
+    btn.classList.toggle('active', isAct);
+    if (isAct && typeof btn.scrollIntoView === 'function') {
+      try { btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }); } catch (e) {}
+    }
   });
   if (id === 'tree') renderTree();
   if (id === 'blank') { if (autoSyncEnabled) syncMembersToBranches7(false); renderBlankChart(); }
   if (id === 'audit') renderAudit();
   if (id === 'print') { renderAnniv(); populatePkSelect(); renderPrint(); }
   if (id === 'lunar') { initLunarModule(); }
+  if (id === 'news') { initNewsModule(); }
+  if (id === 'calc') { initCalcModule(); }
   if (id === 'chat') { initFamilyChat(); }
   if (id === 'settings') renderSettings();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -12558,7 +13364,7 @@ function initLunarModule() {
     calSelectedSolar = { d: t.d, m: t.m, y: t.y };
     const placeEl = document.getElementById('pr-place');
     if (placeEl && !placeEl.value) {
-      placeEl.value = `Nhà thờ ${state.meta.familyName || 'họ Bùi Văn'} — ${state.meta.branch || 'Nhánh Ất, Bắc Thai'}`;
+      placeEl.value = `Nhà thờ ${(state && state.familyName) || 'họ Bùi Văn'} — ${(state && state.branchName) || 'Nhánh Ất, Bắc Thai'}`;
     }
     const convS = document.getElementById('conv-solar-input');
     if (convS && !convS.value) {
@@ -12926,8 +13732,8 @@ function renderActivePrayer() {
 
   const host = (document.getElementById('pr-host').value || '').trim() || '........................';
   const honoree = (document.getElementById('pr-honoree').value || '').trim() || 'Cụ Thủy Tổ / Tiên linh họ Bùi Văn';
-  const place = (document.getElementById('pr-place').value || '').trim() || `Nhà thờ ${state.meta.familyName || 'họ Bùi Văn'} — ${state.meta.branch || 'Nhánh Ất, Bắc Thai'}`;
-  const branch = state.meta.branch || 'Nhánh Ất, Bắc Thai';
+  const place = (document.getElementById('pr-place').value || '').trim() || `Nhà thờ ${(state && state.familyName) || 'họ Bùi Văn'} — ${(state && state.branchName) || 'Nhánh Ất, Bắc Thai'}`;
+  const branch = (state && state.branchName) || 'Nhánh Ất, Bắc Thai';
 
   const lunarDateStr = `${lunar.day} tháng ${lunar.month}${lunar.leap ? ' (nhuận)' : ''} âm lịch`;
   const solarDateStr = `${d}/${m}/${y}`;
@@ -13259,12 +14065,28 @@ function regenGroupCode() {
 }
 
 function copyTextFallback(text, okMsg) {
+  const legacyCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) showToast(okMsg || 'Đã sao chép vào bộ nhớ tạm!', 'ok');
+      else showToast('Không thể tự động sao chép, vui lòng chọn và sao chép thủ công.', 'warn');
+    } catch (e) {
+      showToast('Không thể tự động sao chép, vui lòng chọn và sao chép thủ công.', 'warn');
+    }
+  };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast(okMsg, 'ok')).catch(() => {
-      prompt('Sao chép nội dung lời mời bên dưới:', text);
-    });
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg || 'Đã sao chép!', 'ok')).catch(legacyCopy);
   } else {
-    prompt('Sao chép nội dung lời mời bên dưới:', text);
+    legacyCopy();
   }
 }
 
@@ -13875,6 +14697,1393 @@ async function sendFamilyChatMessage() {
     input.focus();
   }
 }
+
+/* =====================================================================
+   MODULE: TRANG TIN DÒNG HỌ (NEWS / ANNOUNCEMENTS)
+   ===================================================================== */
+const NEWS_STORAGE_KEY = 'giapha_buivan_news_v1';
+const NEWS_CATEGORIES = ['Tất cả', 'Thông báo', 'Việc họ', 'Tin vui', 'Khuyến học', 'Tưởng nhớ'];
+let newsState = { posts: [], likedIds: [], filterCat: 'Tất cả', initialized: false };
+
+function getDefaultNewsPosts() {
+  const today = new Date().toISOString().slice(0, 10);
+  return [
+    {
+      id: 'n_1',
+      title: 'Thông báo kế hoạch Lễ Tế Tổ & Họp mặt đầu Xuân Nhánh Ất',
+      category: 'Việc họ',
+      icon: '🪔',
+      author: 'Ban liên lạc Nhánh Ất',
+      branch: 'Nhánh Ất — Bắc Thai',
+      date: today,
+      pinned: true,
+      likes: 18,
+      summary: 'Kính mời bà con con cháu nội ngoại tề tựu về nhà thờ họ dâng hương tưởng nhớ tiên tổ và bàn công việc họ đầu năm.',
+      content: 'Kính gửi toàn thể con cháu họ Bùi Văn — Nhánh Ất, Bắc Thai,\n\nHằng năm vào dịp đầu Xuân, dòng họ tổ chức Lễ Tế Tổ nhằm tri ân công đức tiên nhân và gắn kết tình cảm anh em con cháu gần xa.\n\n1. Địa điểm: Nhà thờ họ Bùi Văn — Nhánh Ất, Bắc Thai.\n2. Thành phần: Các bậc cao niên, đại diện các chi, con cháu nội ngoại và dâu rể.\n3. Nội dung chính:\n   - Dâng hương Tế Tổ.\n   - Báo cáo thu chi Quỹ họ và Quỹ Khuyến học.\n   - Cập nhật thông tin gia phả điện tử (bổ sung thành viên mới sinh, hôn nhân, số thứ tự còn thiếu).\n\nKính mong các chi chủ động thông báo để buổi lễ diễn ra trang trọng và ấm cúng.'
+    },
+    {
+      id: 'n_2',
+      title: 'Phát động rà soát bổ sung Gia phả điện tử & kiểm tra STT #186',
+      category: 'Thông báo',
+      icon: '📜',
+      author: 'Ban biên soạn Gia phả',
+      branch: 'Nhánh Ất — Bắc Thai',
+      date: today,
+      pinned: true,
+      likes: 12,
+      summary: 'Đề nghị đại diện các hộ kiểm tra thông tin tại mục Hồ sơ và Rà soát để hoàn thiện dữ liệu chính xác nhất.',
+      content: 'Hiện tại dữ liệu Gia phả điện tử đã số hóa 237 hồ sơ thành viên. Trong quá trình rà soát kỹ thuật phát hiện một số điểm cần bà con xác minh:\n\n- Số thứ tự #186 đang bị khuyết trong bản ghi gốc.\n- Số thứ tự #153 có 2 bản ghi cần đối chiếu thông tin.\n- Một số thành viên chưa cập nhật đầy đủ ngày mất âm lịch, tên cha/mẹ và chi nhánh.\n\nQuý cô bác, anh chị có thể xem trực tiếp ở tab "Rà soát" hoặc nhắn trong "Phòng chat" để Ban biên soạn cập nhật kịp thời.'
+    },
+    {
+      id: 'n_3',
+      title: 'Tổng kết Quỹ Khuyến học & Khen thưởng con cháu đạt thành tích cao',
+      category: 'Khuyến học',
+      icon: '🎓',
+      author: 'Hội Khuyến học họ Bùi Văn',
+      branch: 'Toàn nhánh',
+      date: today,
+      pinned: false,
+      likes: 24,
+      summary: 'Biểu dương các cháu học sinh giỏi, sinh viên đỗ đại học và kêu gọi tiếp tục ủng hộ Quỹ Khuyến học dòng họ.',
+      content: 'Phát huy truyền thống hiếu học của tổ tiên, Hội Khuyến học họ Bùi Văn trân trọng thông báo kế hoạch lập danh sách khen thưởng năm học mới.\n\nCác gia đình có con cháu đạt giải học sinh giỏi các cấp, đỗ đại học/cao đẳng hoặc tốt nghiệp loại Giỏi vui lòng gửi thông tin về Ban liên lạc để tổng hợp.\n\nMọi đóng góp thu chi được ghi chép minh bạch tại tab "Trang tính" (mẫu Quỹ họ Thu - Chi).'
+    },
+    {
+      id: 'n_4',
+      title: 'Công khai sổ thu chi Quỹ Giỗ Tổ & tôn tạo nhà thờ họ',
+      category: 'Tin vui',
+      icon: '💰',
+      author: 'Thủ quỹ dòng họ',
+      branch: 'Nhánh Ất — Bắc Thai',
+      date: today,
+      pinned: false,
+      likes: 15,
+      summary: 'Mẫu bảng tính tự động đã sẵn sàng tại tab "Trang tính" để bà con dễ dàng theo dõi, đối chiếu thu chi.',
+      content: 'Nhằm giúp việc quản lý tài chính dòng họ rõ ràng, minh bạch và thuận tiện hơn, ứng dụng đã bổ sung tab "Trang tính" hoạt động tương tự Excel.\n\nThủ quỹ và các chi có thể nhập trực tiếp các khoản thu, chi, tự động tính tổng bằng công thức =SUM(...), kiểm tra số dư và xuất file CSV để gửi qua Zalo cho cả họ cùng xem.'
+    }
+  ];
+}
+
+function loadNewsState() {
+  try {
+    const raw = localStorage.getItem(NEWS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.posts)) {
+        newsState.posts = parsed.posts;
+        newsState.likedIds = Array.isArray(parsed.likedIds) ? parsed.likedIds : [];
+        return;
+      }
+    }
+  } catch (e) {}
+  newsState.posts = getDefaultNewsPosts();
+  newsState.likedIds = [];
+}
+
+function saveNewsState() {
+  try {
+    localStorage.setItem(NEWS_STORAGE_KEY, JSON.stringify({
+      posts: newsState.posts,
+      likedIds: newsState.likedIds
+    }));
+  } catch (e) {}
+}
+
+function initNewsModule() {
+  if (!newsState.initialized) {
+    loadNewsState();
+    newsState.initialized = true;
+  }
+  renderNews();
+}
+
+function setNewsFilterCat(cat) {
+  newsState.filterCat = cat;
+  renderNews();
+}
+
+function formatDateVN(iso) {
+  if (!iso) return '';
+  const parts = String(iso).split('-');
+  if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  return iso;
+}
+
+function renderNews() {
+  const statsEl = document.getElementById('news-stats');
+  const chipsEl = document.getElementById('news-cat-chips');
+  const gridEl = document.getElementById('news-grid');
+  if (!gridEl) return;
+
+  const total = newsState.posts.length;
+  const pinnedCount = newsState.posts.filter(p => p.pinned).length;
+  const totalLikes = newsState.posts.reduce((acc, p) => acc + (Number(p.likes) || 0), 0);
+  const ym = new Date().toISOString().slice(0, 7);
+  const monthCount = newsState.posts.filter(p => String(p.date || '').startsWith(ym)).length;
+
+  if (statsEl) {
+    statsEl.innerHTML = `
+      <div class="news-stat-card"><div class="news-stat-val">${total}</div><div class="news-stat-lbl">Tổng bài viết</div></div>
+      <div class="news-stat-card"><div class="news-stat-val">${pinnedCount}</div><div class="news-stat-lbl">Tin đang ghim</div></div>
+      <div class="news-stat-card"><div class="news-stat-val">${monthCount}</div><div class="news-stat-lbl">Tin trong tháng</div></div>
+      <div class="news-stat-card"><div class="news-stat-val">${totalLikes}</div><div class="news-stat-lbl">Lượt quan tâm</div></div>
+    `;
+  }
+
+  if (chipsEl) {
+    chipsEl.innerHTML = NEWS_CATEGORIES.map(c =>
+      `<button class="news-chip ${newsState.filterCat === c ? 'active' : ''}" onclick="setNewsFilterCat('${escJs(c)}')">${esc(c)}</button>`
+    ).join('');
+  }
+
+  const q = norm((document.getElementById('news-search') || {}).value || '');
+  const list = newsState.posts
+    .filter(p => {
+      if (newsState.filterCat !== 'Tất cả' && p.category !== newsState.filterCat) return false;
+      if (q) {
+        const hay = norm(`${p.title} ${p.summary} ${p.content} ${p.author} ${p.branch} ${p.category}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .slice()
+    .sort((a, b) => {
+      if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+
+  if (!list.length) {
+    gridEl.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#6D5B4B;">
+      <div style="font-size:2rem; margin-bottom:6px;">📭</div>
+      <div>Chưa có bài viết phù hợp bộ lọc.</div>
+      <button class="btn btn-gold btn-sm" style="margin-top:10px;" onclick="openNewsModal()">+ Đăng tin đầu tiên</button>
+    </div>`;
+    return;
+  }
+
+  gridEl.innerHTML = list.map(p => {
+    const liked = newsState.likedIds.includes(p.id);
+    return `<article class="news-card ${p.pinned ? 'pinned' : ''}">
+      <div class="news-card-banner">
+        <span class="news-cat-badge">${esc(p.icon || '📢')} ${esc(p.category || 'Thông báo')}</span>
+        ${p.pinned ? '<span class="news-pin-tag">📌 Đã ghim</span>' : `<span style="font-size:0.74rem; color:#6D5B4B;">${esc(formatDateVN(p.date))}</span>`}
+      </div>
+      <div class="news-card-body">
+        <h3 class="news-card-title" onclick="openNewsViewModal('${escJs(p.id)}')">${esc(p.title)}</h3>
+        <div class="news-card-meta">
+          <span>✍️ ${esc(p.author || 'Ban liên lạc')}</span>
+          <span>·</span>
+          <span>🌿 ${esc(p.branch || 'Nhánh Ất')}</span>
+          ${p.pinned ? `<span>·</span><span>📅 ${esc(formatDateVN(p.date))}</span>` : ''}
+        </div>
+        <p class="news-card-summary">${esc(p.summary || (p.content || '').slice(0, 140) + ((p.content || '').length > 140 ? '…' : ''))}</p>
+      </div>
+      <div class="news-card-foot">
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="news-like-btn ${liked ? 'liked' : ''}" onclick="toggleNewsLike('${escJs(p.id)}')">${liked ? '❤️' : '🤍'} ${Number(p.likes) || 0}</button>
+          <button class="btn btn-outline btn-xs" onclick="openNewsViewModal('${escJs(p.id)}')">Đọc tiếp</button>
+        </div>
+        <div style="display:flex; gap:4px;">
+          <button class="btn btn-outline btn-xs" onclick="toggleNewsPin('${escJs(p.id)}')" title="Ghim / Bỏ ghim">${p.pinned ? 'Bỏ ghim' : '📌'}</button>
+          <button class="btn btn-outline btn-xs" onclick="openNewsModal('${escJs(p.id)}')" title="Sửa">✏️</button>
+          <button class="btn btn-danger btn-xs" onclick="deleteNewsPost('${escJs(p.id)}')" title="Xóa">✕</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function openNewsModal(editId) {
+  initNewsModule();
+  const isEdit = Boolean(editId);
+  const post = isEdit ? newsState.posts.find(p => p.id === editId) : null;
+  document.getElementById('news-modal-title').textContent = post ? 'Chỉnh sửa bài viết' : 'Đăng tin mới';
+  document.getElementById('nf-id').value = post ? post.id : '';
+  document.getElementById('nf-title').value = post ? post.title : '';
+  document.getElementById('nf-category').value = post ? post.category : 'Thông báo';
+  document.getElementById('nf-icon').value = post ? (post.icon || '📢') : '📢';
+  document.getElementById('nf-author').value = post ? (post.author || '') : 'Ban liên lạc Nhánh Ất';
+  document.getElementById('nf-branch').value = post ? (post.branch || '') : ((state && state.branchName) || 'Nhánh Ất — Bắc Thai');
+  document.getElementById('nf-date').value = post ? (post.date || new Date().toISOString().slice(0, 10)) : new Date().toISOString().slice(0, 10);
+  document.getElementById('nf-pinned').checked = Boolean(post && post.pinned);
+  document.getElementById('nf-summary').value = post ? (post.summary || '') : '';
+  document.getElementById('nf-content').value = post ? (post.content || '') : '';
+  document.getElementById('news-modal').classList.add('open');
+}
+
+function saveNewsPost() {
+  const id = document.getElementById('nf-id').value.trim();
+  const title = document.getElementById('nf-title').value.trim();
+  const content = document.getElementById('nf-content').value.trim();
+  if (!title) { showToast('Vui lòng nhập tiêu đề bài viết.', 'warn'); return; }
+  if (!content) { showToast('Vui lòng nhập nội dung bài viết.', 'warn'); return; }
+
+  const payload = {
+    title,
+    category: document.getElementById('nf-category').value,
+    icon: document.getElementById('nf-icon').value,
+    author: document.getElementById('nf-author').value.trim() || 'Thành viên dòng họ',
+    branch: document.getElementById('nf-branch').value.trim() || 'Nhánh Ất — Bắc Thai',
+    date: document.getElementById('nf-date').value || new Date().toISOString().slice(0, 10),
+    pinned: document.getElementById('nf-pinned').checked,
+    summary: document.getElementById('nf-summary').value.trim() || content.slice(0, 130),
+    content
+  };
+
+  if (id) {
+    const idx = newsState.posts.findIndex(p => p.id === id);
+    if (idx !== -1) {
+      newsState.posts[idx] = { ...newsState.posts[idx], ...payload };
+    }
+    showToast('Đã cập nhật bài viết.', 'ok');
+  } else {
+    newsState.posts.unshift({
+      id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      likes: 0,
+      ...payload
+    });
+    showToast('Đã đăng tin mới lên Trang tin.', 'ok');
+  }
+  saveNewsState();
+  closeModal('news-modal');
+  renderNews();
+}
+
+function toggleNewsLike(id) {
+  const post = newsState.posts.find(p => p.id === id);
+  if (!post) return;
+  const idx = newsState.likedIds.indexOf(id);
+  if (idx === -1) {
+    newsState.likedIds.push(id);
+    post.likes = (Number(post.likes) || 0) + 1;
+  } else {
+    newsState.likedIds.splice(idx, 1);
+    post.likes = Math.max(0, (Number(post.likes) || 0) - 1);
+  }
+  saveNewsState();
+  renderNews();
+  if (document.getElementById('news-view-modal').classList.contains('open')) {
+    const cnt = document.getElementById('nv-like-cnt');
+    if (cnt) cnt.textContent = String(post.likes);
+    const btn = document.getElementById('nv-like-btn');
+    if (btn) btn.classList.toggle('liked', newsState.likedIds.includes(id));
+  }
+}
+
+function toggleNewsPin(id) {
+  const post = newsState.posts.find(p => p.id === id);
+  if (!post) return;
+  post.pinned = !post.pinned;
+  saveNewsState();
+  renderNews();
+  showToast(post.pinned ? 'Đã ghim bài viết lên đầu.' : 'Đã bỏ ghim bài viết.', 'ok');
+}
+
+function deleteNewsPost(id) {
+  const post = newsState.posts.find(p => p.id === id);
+  if (!post) return;
+  newsState.posts = newsState.posts.filter(p => p.id !== id);
+  newsState.likedIds = newsState.likedIds.filter(x => x !== id);
+  saveNewsState();
+  closeModal('news-view-modal');
+  renderNews();
+  showToast('Đã xóa bài viết.', 'ok');
+}
+
+function openNewsViewModal(id) {
+  const post = newsState.posts.find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('nv-badge').textContent = `${post.icon || '📢'} ${post.category || 'Thông báo'}`;
+  document.getElementById('nv-title').textContent = post.title;
+  document.getElementById('nv-meta').textContent = `✍️ ${post.author || 'Ban liên lạc'}  ·  🌿 ${post.branch || 'Nhánh Ất'}  ·  📅 ${formatDateVN(post.date)}`;
+  document.getElementById('nv-content').textContent = post.content || '';
+  const likeBtn = document.getElementById('nv-like-btn');
+  likeBtn.classList.toggle('liked', newsState.likedIds.includes(id));
+  document.getElementById('nv-like-cnt').textContent = String(Number(post.likes) || 0);
+  likeBtn.onclick = () => toggleNewsLike(id);
+  document.getElementById('nv-copy-btn').onclick = () => {
+    const shareText = `【${post.category}】${post.title}\n📅 ${formatDateVN(post.date)} · ${post.author}\n\n${post.content}`;
+    copyTextFallback(shareText, 'Đã sao chép nội dung tin để gửi qua Zalo!');
+  };
+  document.getElementById('nv-pin-btn').textContent = post.pinned ? 'Bỏ ghim' : '📌 Ghim';
+  document.getElementById('nv-pin-btn').onclick = () => { toggleNewsPin(id); closeModal('news-view-modal'); };
+  document.getElementById('nv-edit-btn').onclick = () => { closeModal('news-view-modal'); openNewsModal(id); };
+  document.getElementById('nv-del-btn').onclick = () => deleteNewsPost(id);
+  document.getElementById('news-view-modal').classList.add('open');
+}
+
+/* =====================================================================
+   MODULE: TRANG TÍNH KIỂU EXCEL (SAFE FORMULA PARSER, NO eval())
+   ===================================================================== */
+const CALC_STORAGE_KEY = 'giapha_buivan_calc_v1';
+let calcState = {
+  sheets: [],
+  activeSheetId: null,
+  sel: { r: 0, c: 0 },
+  rangeEnd: { r: 0, c: 0 },
+  editing: false,
+  undoStack: [],
+  redoStack: [],
+  initialized: false,
+  isSelecting: false
+};
+let calcEvalCache = {};
+let calcVisiting = new Set();
+
+function colToLetter(c) {
+  let s = '';
+  let n = c;
+  while (n >= 0) {
+    s = String.fromCharCode((n % 26) + 65) + s;
+    n = Math.floor(n / 26) - 1;
+  }
+  return s;
+}
+function letterToCol(str) {
+  let c = 0;
+  for (let i = 0; i < str.length; i++) {
+    c = c * 26 + (str.charCodeAt(i) - 64);
+  }
+  return c - 1;
+}
+function cellKey(r, c) { return `${colToLetter(c)}${r + 1}`; }
+function parseCellRef(ref) {
+  const m = /^\$?([A-Za-z]+)\$?(\d+)$/.exec(String(ref).trim());
+  if (!m) return null;
+  const c = letterToCol(m[1].toUpperCase());
+  const r = parseInt(m[2], 10) - 1;
+  if (r < 0 || c < 0) return null;
+  return { r, c };
+}
+
+function makeDefaultCalcSheets() {
+  return [
+    {
+      id: 'sh_quy',
+      name: 'Quỹ họ (Thu - Chi)',
+      rows: 22,
+      cols: 8,
+      colWidths: { 0: 78, 1: 230, 2: 122, 3: 122, 4: 132, 5: 130 },
+      cells: {
+        A1: { v: 'SỔ THU CHI QUỸ HỌ BÙI VĂN — NHÁNH ẤT', s: { bold: true, bg: '#DCFCE7' } },
+        B1: { v: '', s: { bg: '#DCFCE7' } },
+        C1: { v: '', s: { bg: '#DCFCE7' } },
+        D1: { v: '', s: { bg: '#DCFCE7' } },
+        E1: { v: '', s: { bg: '#DCFCE7' } },
+        F1: { v: '', s: { bg: '#DCFCE7' } },
+        A2: { v: 'Năm ghi chép:', s: { bold: true } },
+        B2: { v: String(new Date().getFullYear()), s: { align: 'left' } },
+        D2: { v: 'Đơn vị: VNĐ (₫)', s: { italic: true, align: 'right' } },
+        A4: { v: 'STT', s: { bold: true, align: 'center', bg: '#FEF3C7' } },
+        B4: { v: 'Nội dung thu / chi', s: { bold: true, bg: '#FEF3C7' } },
+        C4: { v: 'Thu (VNĐ)', s: { bold: true, align: 'right', bg: '#FEF3C7' } },
+        D4: { v: 'Chi (VNĐ)', s: { bold: true, align: 'right', bg: '#FEF3C7' } },
+        E4: { v: 'Tồn quỹ (VNĐ)', s: { bold: true, align: 'right', bg: '#FEF3C7' } },
+        F4: { v: 'Ghi chú', s: { bold: true, bg: '#FEF3C7' } },
+        A5: { v: '1', s: { align: 'center' } }, B5: { v: 'Tồn quỹ năm trước chuyển sang' }, C5: { v: '15000000', s: { fmt: 'vnd', align: 'right' } }, D5: { v: '0', s: { fmt: 'vnd', align: 'right' } }, E5: { v: '=C5-D5', s: { fmt: 'vnd', align: 'right', bold: true } }, F5: { v: 'Đầu kỳ' },
+        A6: { v: '2', s: { align: 'center' } }, B6: { v: 'Đóng góp lễ Tế Tổ (25 hộ × 300k)' }, C6: { v: '=25*300000', s: { fmt: 'vnd', align: 'right' } }, D6: { v: '0', s: { fmt: 'vnd', align: 'right' } }, E6: { v: '=E5+C6-D6', s: { fmt: 'vnd', align: 'right' } }, F6: { v: 'Thu định kỳ' },
+        A7: { v: '3', s: { align: 'center' } }, B7: { v: 'Ủng hộ Quỹ Khuyến học' }, C7: { v: '4500000', s: { fmt: 'vnd', align: 'right' } }, D7: { v: '0', s: { fmt: 'vnd', align: 'right' } }, E7: { v: '=E6+C7-D7', s: { fmt: 'vnd', align: 'right' } }, F7: { v: 'Con cháu xa quê' },
+        A8: { v: '4', s: { align: 'center' } }, B8: { v: 'Sắm lễ, hoa quả, hương đèn Tế Tổ' }, C8: { v: '0', s: { fmt: 'vnd', align: 'right' } }, D8: { v: '2800000', s: { fmt: 'vnd', align: 'right' } }, E8: { v: '=E7+C8-D8', s: { fmt: 'vnd', align: 'right' } }, F8: { v: 'Rằm tháng Giêng' },
+        A9: { v: '5', s: { align: 'center' } }, B9: { v: 'Cỗ bàn họp mặt đầu Xuân' }, C9: { v: '0', s: { fmt: 'vnd', align: 'right' } }, D9: { v: '5600000', s: { fmt: 'vnd', align: 'right' } }, E9: { v: '=E8+C9-D9', s: { fmt: 'vnd', align: 'right' } }, F9: { v: '10 mâm' },
+        A10: { v: '6', s: { align: 'center' } }, B10: { v: 'Khen thưởng học sinh giỏi' }, C10: { v: '0', s: { fmt: 'vnd', align: 'right' } }, D10: { v: '3000000', s: { fmt: 'vnd', align: 'right' } }, E10: { v: '=E9+C10-D10', s: { fmt: 'vnd', align: 'right' } }, F10: { v: '6 cháu' },
+        A11: { v: '7', s: { align: 'center' } }, B11: { v: 'Sửa chữa, quét vôi nhà thờ họ' }, C11: { v: '0', s: { fmt: 'vnd', align: 'right' } }, D11: { v: '4200000', s: { fmt: 'vnd', align: 'right' } }, E11: { v: '=E10+C11-D11', s: { fmt: 'vnd', align: 'right' } }, F11: { v: 'Công vật liệu' },
+        B13: { v: 'TỔNG CỘNG THU / CHI', s: { bold: true, bg: '#DCFCE7' } },
+        C13: { v: '=SUM(C5:C11)', s: { bold: true, fmt: 'vnd', align: 'right', bg: '#DCFCE7' } },
+        D13: { v: '=SUM(D5:D11)', s: { bold: true, fmt: 'vnd', align: 'right', bg: '#DCFCE7' } },
+        E13: { v: '=C13-D13', s: { bold: true, fmt: 'vnd', align: 'right', bg: '#DCFCE7' } },
+        F13: { v: '=IF(E13>=0,"Dương quỹ","Âm quỹ")', s: { bold: true, align: 'center', bg: '#DCFCE7' } },
+        B15: { v: 'Trung bình mỗi khoản chi', s: { italic: true } },
+        D15: { v: '=ROUND(AVERAGE(D8:D11),0)', s: { fmt: 'vnd', align: 'right' } },
+        B16: { v: 'Khoản chi lớn nhất', s: { italic: true } },
+        D16: { v: '=MAX(D8:D11)', s: { fmt: 'vnd', align: 'right' } },
+        B17: { v: 'Số mục giao dịch đã nhập', s: { italic: true } },
+        D17: { v: '=COUNTA(B5:B11)', s: { fmt: 'number', align: 'right' } }
+      }
+    },
+    {
+      id: 'sh_gio',
+      name: 'Chi phí ngày giỗ',
+      rows: 20,
+      cols: 7,
+      colWidths: { 0: 60, 1: 220, 2: 95, 3: 120, 4: 132, 5: 130 },
+      cells: {
+        A1: { v: 'DỰ TRÙ CHI PHÍ NGÀY GIỖ', s: { bold: true, bg: '#DBEAFE' } },
+        B1: { v: '', s: { bg: '#DBEAFE' } }, C1: { v: '', s: { bg: '#DBEAFE' } }, D1: { v: '', s: { bg: '#DBEAFE' } }, E1: { v: '', s: { bg: '#DBEAFE' } },
+        A3: { v: 'STT', s: { bold: true, align: 'center', bg: '#FEF3C7' } },
+        B3: { v: 'Hạng mục', s: { bold: true, bg: '#FEF3C7' } },
+        C3: { v: 'Số lượng', s: { bold: true, align: 'right', bg: '#FEF3C7' } },
+        D3: { v: 'Đơn giá', s: { bold: true, align: 'right', bg: '#FEF3C7' } },
+        E3: { v: 'Thành tiền', s: { bold: true, align: 'right', bg: '#FEF3C7' } },
+        F3: { v: 'Ghi chú', s: { bold: true, bg: '#FEF3C7' } },
+        A4: { v: '1', s: { align: 'center' } }, B4: { v: 'Mâm cỗ chính (6 người/mâm)' }, C4: { v: '8', s: { align: 'right' } }, D4: { v: '650000', s: { fmt: 'vnd', align: 'right' } }, E4: { v: '=C4*D4', s: { fmt: 'vnd', align: 'right' } },
+        A5: { v: '2', s: { align: 'center' } }, B5: { v: 'Hoa quả, trầu cau, xôi chè' }, C5: { v: '1', s: { align: 'right' } }, D5: { v: '850000', s: { fmt: 'vnd', align: 'right' } }, E5: { v: '=C5*D5', s: { fmt: 'vnd', align: 'right' } },
+        A6: { v: '3', s: { align: 'center' } }, B6: { v: 'Hương đèn, vàng mã' }, C6: { v: '1', s: { align: 'right' } }, D6: { v: '350000', s: { fmt: 'vnd', align: 'right' } }, E6: { v: '=C6*D6', s: { fmt: 'vnd', align: 'right' } },
+        A7: { v: '4', s: { align: 'center' } }, B7: { v: 'Đồ uống, trà, nước ngọt' }, C7: { v: '8', s: { align: 'right' } }, D7: { v: '120000', s: { fmt: 'vnd', align: 'right' } }, E7: { v: '=C7*D7', s: { fmt: 'vnd', align: 'right' } },
+        B9: { v: 'Tạm tính', s: { bold: true } }, E9: { v: '=SUM(E4:E7)', s: { fmt: 'vnd', align: 'right', bold: true } },
+        B10: { v: 'Dự phòng phát sinh (10%)', s: { italic: true } }, E10: { v: '=ROUND(E9*0.1,0)', s: { fmt: 'vnd', align: 'right' } },
+        B11: { v: 'TỔNG CHI PHÍ DỰ KIẾN', s: { bold: true, bg: '#DCFCE7' } }, E11: { v: '=E9+E10', s: { fmt: 'vnd', align: 'right', bold: true, bg: '#DCFCE7' } },
+        B13: { v: 'Số hộ cùng đóng góp', s: { bold: true } }, C13: { v: '16', s: { align: 'right', bold: true } },
+        B14: { v: 'Mức đóng bình quân / hộ', s: { bold: true, bg: '#FEF3C7' } }, E14: { v: '=ROUND(E11/C13,0)', s: { fmt: 'vnd', align: 'right', bold: true, bg: '#FEF3C7' } }
+      }
+    },
+    {
+      id: 'sh_blank',
+      name: 'Bảng tính trống',
+      rows: 25,
+      cols: 10,
+      colWidths: {},
+      cells: {}
+    }
+  ];
+}
+
+function getActiveSheet() {
+  return calcState.sheets.find(s => s.id === calcState.activeSheetId) || calcState.sheets[0];
+}
+
+function loadCalcState() {
+  try {
+    const raw = localStorage.getItem(CALC_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.sheets) && parsed.sheets.length > 0) {
+        calcState.sheets = parsed.sheets;
+        calcState.activeSheetId = parsed.activeSheetId || parsed.sheets[0].id;
+        return;
+      }
+    }
+  } catch (e) {}
+  calcState.sheets = makeDefaultCalcSheets();
+  calcState.activeSheetId = calcState.sheets[0].id;
+}
+
+function saveCalcState() {
+  try {
+    localStorage.setItem(CALC_STORAGE_KEY, JSON.stringify({
+      sheets: calcState.sheets,
+      activeSheetId: calcState.activeSheetId
+    }));
+  } catch (e) {}
+}
+
+function pushCalcUndo() {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  calcState.undoStack.push(JSON.stringify({ id: sh.id, cells: sh.cells, rows: sh.rows, cols: sh.cols }));
+  if (calcState.undoStack.length > 40) calcState.undoStack.shift();
+  calcState.redoStack = [];
+  updateUndoRedoBtns();
+}
+
+function updateUndoRedoBtns() {
+  const u = document.getElementById('calc-btn-undo');
+  const r = document.getElementById('calc-btn-redo');
+  if (u) u.disabled = calcState.undoStack.length === 0;
+  if (r) r.disabled = calcState.redoStack.length === 0;
+}
+
+function calcUndo() {
+  if (!calcState.undoStack.length) return;
+  const snap = JSON.parse(calcState.undoStack.pop());
+  const sh = calcState.sheets.find(s => s.id === snap.id);
+  if (!sh) return;
+  calcState.redoStack.push(JSON.stringify({ id: sh.id, cells: sh.cells, rows: sh.rows, cols: sh.cols }));
+  sh.cells = snap.cells; sh.rows = snap.rows; sh.cols = snap.cols;
+  calcState.activeSheetId = sh.id;
+  saveCalcState();
+  renderCalcAll();
+  updateUndoRedoBtns();
+}
+
+function calcRedo() {
+  if (!calcState.redoStack.length) return;
+  const snap = JSON.parse(calcState.redoStack.pop());
+  const sh = calcState.sheets.find(s => s.id === snap.id);
+  if (!sh) return;
+  calcState.undoStack.push(JSON.stringify({ id: sh.id, cells: sh.cells, rows: sh.rows, cols: sh.cols }));
+  sh.cells = snap.cells; sh.rows = snap.rows; sh.cols = snap.cols;
+  calcState.activeSheetId = sh.id;
+  saveCalcState();
+  renderCalcAll();
+  updateUndoRedoBtns();
+}
+
+/* ---- SAFE RECURSIVE-DESCENT FORMULA PARSER (ZERO eval) ---- */
+function tokenizeFormula(expr) {
+  const tokens = [];
+  let i = 0;
+  while (i < expr.length) {
+    const ch = expr[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (ch === '"') {
+      let s = '';
+      i++;
+      while (i < expr.length && expr[i] !== '"') {
+        if (expr[i] === '\\' && i + 1 < expr.length) { s += expr[i + 1]; i += 2; }
+        else { s += expr[i++]; }
+      }
+      i++;
+      tokens.push({ t: 'str', v: s });
+      continue;
+    }
+    if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(expr[i + 1] || ''))) {
+      let num = '';
+      while (i < expr.length && /[0-9.]/.test(expr[i])) num += expr[i++];
+      if (expr[i] === '%') { i++; tokens.push({ t: 'num', v: parseFloat(num) / 100 }); }
+      else tokens.push({ t: 'num', v: parseFloat(num) });
+      continue;
+    }
+    if (/[A-Za-z_$]/.test(ch)) {
+      let id = '';
+      while (i < expr.length && /[A-Za-z0-9_$]/.test(expr[i])) id += expr[i++];
+      if (expr[i] === ':' && /[A-Za-z$]/.test(expr[i + 1] || '')) {
+        i++;
+        let id2 = '';
+        while (i < expr.length && /[A-Za-z0-9_$]/.test(expr[i])) id2 += expr[i++];
+        tokens.push({ t: 'range', v: id + ':' + id2 });
+      } else if (expr[i] === '(') {
+        tokens.push({ t: 'func', v: id.toUpperCase() });
+      } else if (id.toUpperCase() === 'TRUE') {
+        tokens.push({ t: 'bool', v: true });
+      } else if (id.toUpperCase() === 'FALSE') {
+        tokens.push({ t: 'bool', v: false });
+      } else {
+        tokens.push({ t: 'ref', v: id });
+      }
+      continue;
+    }
+    const two = expr.slice(i, i + 2);
+    if (['<=', '>=', '<>', '!='].includes(two)) {
+      tokens.push({ t: 'op', v: two });
+      i += 2;
+      continue;
+    }
+    if ('+-*/^()=<> ,;&'.includes(ch)) {
+      if (ch === '(') tokens.push({ t: 'lp', v: ch });
+      else if (ch === ')') tokens.push({ t: 'rp', v: ch });
+      else if (ch === ',') tokens.push({ t: 'comma', v: ch });
+      else tokens.push({ t: 'op', v: ch });
+      i++;
+      continue;
+    }
+    throw new Error('#ERROR!');
+  }
+  return tokens;
+}
+
+function getRangeValues(sh, rangeStr) {
+  const parts = rangeStr.split(':');
+  const p1 = parseCellRef(parts[0]);
+  const p2 = parseCellRef(parts[1]);
+  if (!p1 || !p2) throw new Error('#REF!');
+  const rMin = Math.min(p1.r, p2.r), rMax = Math.max(p1.r, p2.r);
+  const cMin = Math.min(p1.c, p2.c), cMax = Math.max(p1.c, p2.c);
+  const vals = [];
+  for (let r = rMin; r <= rMax; r++) {
+    for (let c = cMin; c <= cMax; c++) {
+      vals.push(evalCalcCell(sh, cellKey(r, c)));
+    }
+  }
+  return vals;
+}
+
+function toNum(v) {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  if (v === '' || v == null) return 0;
+  const n = Number(String(v).replace(/,/g, '').trim());
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function flattenArgs(args) {
+  const out = [];
+  for (const a of args) {
+    if (Array.isArray(a)) out.push(...a);
+    else out.push(a);
+  }
+  return out;
+}
+
+function matchCriteria(val, criteria) {
+  const cs = String(criteria == null ? '' : criteria).trim();
+  const m = /^(<=|>=|<>|!=|<|>|=)(.*)$/.exec(cs);
+  if (m) {
+    const op = m[1];
+    const rhsRaw = m[2].trim();
+    const lv = toNum(val), rv = toNum(rhsRaw);
+    const cmpNum = !isNaN(lv) && !isNaN(rv) && rhsRaw !== '';
+    const a = cmpNum ? lv : String(val ?? '').toLowerCase();
+    const b = cmpNum ? rv : rhsRaw.toLowerCase();
+    if (op === '=') return a === b;
+    if (op === '<>' || op === '!=') return a !== b;
+    if (op === '<') return a < b;
+    if (op === '<=') return a <= b;
+    if (op === '>') return a > b;
+    if (op === '>=') return a >= b;
+  }
+  return String(val ?? '').trim().toLowerCase() === cs.toLowerCase();
+}
+
+function callCalcFunc(name, args) {
+  const flat = flattenArgs(args);
+  const nums = flat
+    .filter(x => x !== '' && x != null && typeof x !== 'boolean')
+    .map(x => {
+      if (typeof x === 'string' && x.startsWith('#')) throw new Error(x);
+      return toNum(x);
+    })
+    .filter(x => !isNaN(x));
+
+  switch (name) {
+    case 'SUM': return nums.reduce((a, b) => a + b, 0);
+    case 'AVERAGE':
+    case 'AVG': return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+    case 'MIN': return nums.length ? Math.min(...nums) : 0;
+    case 'MAX': return nums.length ? Math.max(...nums) : 0;
+    case 'COUNT': return nums.length;
+    case 'COUNTA': return flat.filter(x => x !== '' && x != null).length;
+    case 'PRODUCT': return nums.length ? nums.reduce((a, b) => a * b, 1) : 0;
+    case 'MEDIAN': {
+      if (!nums.length) return 0;
+      const s = nums.slice().sort((a, b) => a - b);
+      const mid = Math.floor(s.length / 2);
+      return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+    }
+    case 'ABS': return Math.abs(toNum(flat[0]));
+    case 'SQRT': {
+      const x = toNum(flat[0]);
+      if (x < 0) throw new Error('#NUM!');
+      return Math.sqrt(x);
+    }
+    case 'INT': return Math.floor(toNum(flat[0]));
+    case 'ROUND': {
+      const x = toNum(flat[0]);
+      const d = flat[1] != null ? Math.floor(toNum(flat[1])) : 0;
+      const p = Math.pow(10, d);
+      return Math.round(x * p) / p;
+    }
+    case 'MOD': {
+      const a = toNum(flat[0]), b = toNum(flat[1]);
+      if (b === 0) throw new Error('#DIV/0!');
+      return a % b;
+    }
+    case 'POWER': return Math.pow(toNum(flat[0]), toNum(flat[1]));
+    case 'IF': {
+      const cond = args[0];
+      const truthy = typeof cond === 'boolean' ? cond : (typeof cond === 'number' ? cond !== 0 : Boolean(cond && cond !== 'FALSE' && cond !== '0'));
+      return truthy ? (args[1] !== undefined ? args[1] : true) : (args[2] !== undefined ? args[2] : false);
+    }
+    case 'AND': return flat.every(x => Boolean(x));
+    case 'OR': return flat.some(x => Boolean(x));
+    case 'NOT': return !Boolean(flat[0]);
+    case 'COUNTIF': {
+      const arr = Array.isArray(args[0]) ? args[0] : [args[0]];
+      const crit = args[1];
+      return arr.filter(v => matchCriteria(v, crit)).length;
+    }
+    case 'SUMIF': {
+      const rangeArr = Array.isArray(args[0]) ? args[0] : [args[0]];
+      const crit = args[1];
+      const sumArr = args[2] !== undefined ? (Array.isArray(args[2]) ? args[2] : [args[2]]) : rangeArr;
+      let total = 0;
+      for (let i = 0; i < rangeArr.length; i++) {
+        if (matchCriteria(rangeArr[i], crit)) {
+          const n = toNum(sumArr[i]);
+          if (!isNaN(n)) total += n;
+        }
+      }
+      return total;
+    }
+    default: throw new Error('#NAME?');
+  }
+}
+
+function evaluateFormula(sh, formulaStr) {
+  const tokens = tokenizeFormula(formulaStr);
+  let pos = 0;
+  const peek = () => tokens[pos];
+  const consume = () => tokens[pos++];
+
+  function parseComparison() {
+    let left = parseConcat();
+    while (peek() && peek().t === 'op' && ['=', '<>', '!=', '<', '<=', '>', '>='].includes(peek().v)) {
+      const op = consume().v;
+      const right = parseConcat();
+      const ln = toNum(left), rn = toNum(right);
+      const numOk = !isNaN(ln) && !isNaN(rn) && left !== '' && right !== '' && typeof left !== 'string' || (typeof left === 'string' && /^-?\d+(\.\d+)?$/.test(left.trim()) && !isNaN(rn));
+      const a = numOk ? ln : String(left ?? '');
+      const b = numOk ? rn : String(right ?? '');
+      if (op === '=') left = a === b;
+      else if (op === '<>' || op === '!=') left = a !== b;
+      else if (op === '<') left = a < b;
+      else if (op === '<=') left = a <= b;
+      else if (op === '>') left = a > b;
+      else if (op === '>=') left = a >= b;
+    }
+    return left;
+  }
+
+  function parseConcat() {
+    let left = parseAdd();
+    while (peek() && peek().t === 'op' && peek().v === '&') {
+      consume();
+      const right = parseAdd();
+      left = String(left ?? '') + String(right ?? '');
+    }
+    return left;
+  }
+
+  function parseAdd() {
+    let left = parseMul();
+    while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+      const op = consume().v;
+      const right = parseMul();
+      const a = toNum(left), b = toNum(right);
+      if (isNaN(a) || isNaN(b)) throw new Error('#VALUE!');
+      left = op === '+' ? a + b : a - b;
+    }
+    return left;
+  }
+
+  function parseMul() {
+    let left = parsePow();
+    while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) {
+      const op = consume().v;
+      const right = parsePow();
+      const a = toNum(left), b = toNum(right);
+      if (isNaN(a) || isNaN(b)) throw new Error('#VALUE!');
+      if (op === '/') {
+        if (b === 0) throw new Error('#DIV/0!');
+        left = a / b;
+      } else {
+        left = a * b;
+      }
+    }
+    return left;
+  }
+
+  function parsePow() {
+    let base = parseUnary();
+    if (peek() && peek().t === 'op' && peek().v === '^') {
+      consume();
+      const exp = parsePow();
+      return Math.pow(toNum(base), toNum(exp));
+    }
+    return base;
+  }
+
+  function parseUnary() {
+    if (peek() && peek().t === 'op' && peek().v === '-') { consume(); return -toNum(parseUnary()); }
+    if (peek() && peek().t === 'op' && peek().v === '+') { consume(); return toNum(parseUnary()); }
+    return parsePrimary();
+  }
+
+  function parsePrimary() {
+    const tk = peek();
+    if (!tk) throw new Error('#ERROR!');
+    if (tk.t === 'num' || tk.t === 'str' || tk.t === 'bool') { consume(); return tk.v; }
+    if (tk.t === 'range') { consume(); return getRangeValues(sh, tk.v); }
+    if (tk.t === 'ref') {
+      consume();
+      const p = parseCellRef(tk.v);
+      if (!p) throw new Error('#REF!');
+      return evalCalcCell(sh, cellKey(p.r, p.c));
+    }
+    if (tk.t === 'func') {
+      consume();
+      if (!peek() || peek().t !== 'lp') throw new Error('#ERROR!');
+      consume(); // (
+      const args = [];
+      if (peek() && peek().t !== 'rp') {
+        while (true) {
+          args.push(parseComparison());
+          if (peek() && peek().t === 'comma') { consume(); continue; }
+          break;
+        }
+      }
+      if (!peek() || peek().t !== 'rp') throw new Error('#ERROR!');
+      consume(); // )
+      return callCalcFunc(tk.v, args);
+    }
+    if (tk.t === 'lp') {
+      consume();
+      const val = parseComparison();
+      if (!peek() || peek().t !== 'rp') throw new Error('#ERROR!');
+      consume();
+      return val;
+    }
+    throw new Error('#ERROR!');
+  }
+
+  const res = parseComparison();
+  if (pos < tokens.length) throw new Error('#ERROR!');
+  return res;
+}
+
+function evalCalcCell(sh, key) {
+  if (Object.prototype.hasOwnProperty.call(calcEvalCache, key)) return calcEvalCache[key];
+  const cell = sh.cells && sh.cells[key];
+  if (!cell || cell.v === '' || cell.v == null) return '';
+  const raw = String(cell.v);
+  if (!raw.startsWith('=')) {
+    const trimmed = raw.trim();
+    if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed);
+    return raw;
+  }
+  if (calcVisiting.has(key)) return '#CYCLE!';
+  calcVisiting.add(key);
+  let out;
+  try {
+    out = evaluateFormula(sh, raw.slice(1));
+  } catch (err) {
+    out = (err && err.message && err.message.startsWith('#')) ? err.message : '#ERROR!';
+  } finally {
+    calcVisiting.delete(key);
+  }
+  calcEvalCache[key] = out;
+  return out;
+}
+
+function formatCalcValue(val, fmt) {
+  if (val === '' || val == null) return '';
+  if (typeof val === 'string' && val.startsWith('#')) return val;
+  if (typeof val === 'boolean') return val ? 'TRUE' : 'FALSE';
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val)) return '#NUM!';
+    if (fmt === 'vnd') return Math.round(val).toLocaleString('vi-VN') + ' ₫';
+    if (fmt === 'percent') return (val * 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + '%';
+    if (fmt === 'number') return val.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+    return Number.isInteger(val) ? val.toLocaleString('vi-VN') : val.toLocaleString('vi-VN', { maximumFractionDigits: 4 });
+  }
+  return String(val);
+}
+
+function getNormSelection() {
+  return {
+    r1: Math.min(calcState.sel.r, calcState.rangeEnd.r),
+    r2: Math.max(calcState.sel.r, calcState.rangeEnd.r),
+    c1: Math.min(calcState.sel.c, calcState.rangeEnd.c),
+    c2: Math.max(calcState.sel.c, calcState.rangeEnd.c)
+  };
+}
+
+function initCalcModule() {
+  if (!calcState.initialized) {
+    loadCalcState();
+    calcState.initialized = true;
+    document.addEventListener('mouseup', () => { calcState.isSelecting = false; });
+    document.addEventListener('keydown', calcGlobalKeyDown);
+  }
+  renderCalcAll();
+  updateUndoRedoBtns();
+}
+
+function renderCalcAll() {
+  renderCalcSheetTabs();
+  renderCalcGrid();
+  syncCalcFormulaBar();
+  renderCalcStatusBar();
+}
+
+function renderCalcSheetTabs() {
+  const wrap = document.getElementById('calc-sheet-tabs');
+  if (!wrap) return;
+  wrap.innerHTML = calcState.sheets.map(sh =>
+    `<button class="calc-sheet-tab ${sh.id === calcState.activeSheetId ? 'active' : ''}" onclick="calcSwitchSheet('${escJs(sh.id)}')">${esc(sh.name)}</button>`
+  ).join('');
+}
+
+function calcSwitchSheet(id) {
+  calcState.activeSheetId = id;
+  calcState.sel = { r: 0, c: 0 };
+  calcState.rangeEnd = { r: 0, c: 0 };
+  calcState.editing = false;
+  saveCalcState();
+  renderCalcAll();
+}
+
+function renderCalcGrid() {
+  const table = document.getElementById('calc-table');
+  const sh = getActiveSheet();
+  if (!table || !sh) return;
+
+  calcEvalCache = {};
+  calcVisiting.clear();
+
+  const ns = getNormSelection();
+  let htmlStr = '<thead><tr><th class="calc-corner"></th>';
+  for (let c = 0; c < sh.cols; c++) {
+    const w = (sh.colWidths && sh.colWidths[c]) || 112;
+    const isSel = c >= ns.c1 && c <= ns.c2;
+    htmlStr += `<th class="${isSel ? 'col-sel' : ''}" style="width:${w}px; min-width:${w}px;">${colToLetter(c)}</th>`;
+  }
+  htmlStr += '</tr></thead><tbody>';
+
+  for (let r = 0; r < sh.rows; r++) {
+    const rowSel = r >= ns.r1 && r <= ns.r2;
+    htmlStr += `<tr><td class="row-hdr ${rowSel ? 'row-sel' : ''}">${r + 1}</td>`;
+    for (let c = 0; c < sh.cols; c++) {
+      const k = cellKey(r, c);
+      const cell = (sh.cells && sh.cells[k]) || {};
+      const st = cell.s || {};
+      const val = evalCalcCell(sh, k);
+      const isErr = typeof val === 'string' && val.startsWith('#');
+      const disp = formatCalcValue(val, st.fmt);
+      const isActive = r === calcState.sel.r && c === calcState.sel.c;
+      const inRange = (r >= ns.r1 && r <= ns.r2 && c >= ns.c1 && c <= ns.c2) && !(ns.r1 === ns.r2 && ns.c1 === ns.c2);
+
+      const styles = [];
+      if (st.bold) styles.push('font-weight:700');
+      if (st.italic) styles.push('font-style:italic');
+      if (st.align) styles.push(`text-align:${st.align}`);
+      else if (typeof val === 'number') styles.push('text-align:right');
+      if (st.bg) styles.push(`background:${st.bg}`);
+
+      const cls = ['c-cell'];
+      if (isActive) cls.push('active-cell');
+      if (inRange) cls.push('in-range');
+      if (isErr) cls.push('err-cell');
+
+      htmlStr += `<td class="${cls.join(' ')}" data-r="${r}" data-c="${c}" style="${styles.join(';')}" ` +
+        `onmousedown="calcCellMouseDown(event,${r},${c})" onmouseenter="calcCellMouseEnter(event,${r},${c})" ` +
+        `ondblclick="calcStartEdit(${r},${c})" title="${esc(cell.v != null ? String(cell.v) : '')}">${esc(disp)}</td>`;
+    }
+    htmlStr += '</tr>';
+  }
+  htmlStr += '</tbody>';
+  table.innerHTML = htmlStr;
+}
+
+function syncCalcFormulaBar() {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  const k = cellKey(calcState.sel.r, calcState.sel.c);
+  const ns = getNormSelection();
+  const addrEl = document.getElementById('calc-cell-addr');
+  if (addrEl) {
+    addrEl.textContent = (ns.r1 === ns.r2 && ns.c1 === ns.c2) ? k : `${cellKey(ns.r1, ns.c1)}:${cellKey(ns.r2, ns.c2)}`;
+  }
+  const cell = (sh.cells && sh.cells[k]) || {};
+  const fx = document.getElementById('calc-fx-input');
+  if (fx && document.activeElement !== fx) {
+    fx.value = cell.v != null ? String(cell.v) : '';
+  }
+  const st = cell.s || {};
+  const bBtn = document.getElementById('calc-fmt-bold');
+  const iBtn = document.getElementById('calc-fmt-italic');
+  if (bBtn) bBtn.classList.toggle('active', Boolean(st.bold));
+  if (iBtn) iBtn.classList.toggle('active', Boolean(st.italic));
+  const numFmt = document.getElementById('calc-num-fmt');
+  if (numFmt) numFmt.value = st.fmt || 'general';
+}
+
+function renderCalcStatusBar() {
+  const bar = document.getElementById('calc-status-bar');
+  const sh = getActiveSheet();
+  if (!bar || !sh) return;
+  const ns = getNormSelection();
+  const vals = [];
+  let nonEmpty = 0;
+  for (let r = ns.r1; r <= ns.r2; r++) {
+    for (let c = ns.c1; c <= ns.c2; c++) {
+      const v = evalCalcCell(sh, cellKey(r, c));
+      if (v !== '' && v != null) nonEmpty++;
+      if (typeof v === 'number' && Number.isFinite(v)) vals.push(v);
+    }
+  }
+  if (!vals.length) {
+    bar.innerHTML = `<span class="calc-status-pill">Ô có dữ liệu: ${nonEmpty}</span>`;
+    return;
+  }
+  const sum = vals.reduce((a, b) => a + b, 0);
+  const avg = sum / vals.length;
+  bar.innerHTML = `
+    <span class="calc-status-pill">Đếm: ${vals.length}</span>
+    <span class="calc-status-pill">Tổng: ${sum.toLocaleString('vi-VN', { maximumFractionDigits: 2 })}</span>
+    <span class="calc-status-pill">TB: ${avg.toLocaleString('vi-VN', { maximumFractionDigits: 2 })}</span>
+    <span class="calc-status-pill">Min: ${Math.min(...vals).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}</span>
+    <span class="calc-status-pill">Max: ${Math.max(...vals).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}</span>
+  `;
+}
+
+function calcCellMouseDown(e, r, c) {
+  if (e.button !== 0) return;
+  if (calcState.editing) calcCommitInlineEdit();
+  if (e.shiftKey) {
+    calcState.rangeEnd = { r, c };
+  } else {
+    calcState.sel = { r, c };
+    calcState.rangeEnd = { r, c };
+    calcState.isSelecting = true;
+  }
+  renderCalcGrid();
+  syncCalcFormulaBar();
+  renderCalcStatusBar();
+}
+
+function calcCellMouseEnter(e, r, c) {
+  if (!calcState.isSelecting) return;
+  if (calcState.rangeEnd.r === r && calcState.rangeEnd.c === c) return;
+  calcState.rangeEnd = { r, c };
+  renderCalcGrid();
+  syncCalcFormulaBar();
+  renderCalcStatusBar();
+}
+
+function calcStartEdit(r, c, initialChar) {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  calcState.sel = { r, c };
+  calcState.rangeEnd = { r, c };
+  calcState.editing = true;
+  renderCalcGrid();
+  const td = document.querySelector(`#calc-table td.c-cell[data-r="${r}"][data-c="${c}"]`);
+  if (!td) return;
+  const k = cellKey(r, c);
+  const existing = (sh.cells && sh.cells[k] && sh.cells[k].v != null) ? String(sh.cells[k].v) : '';
+  const inp = document.createElement('input');
+  inp.className = 'calc-cell-editor';
+  inp.id = 'calc-inline-editor';
+  inp.value = initialChar !== undefined ? initialChar : existing;
+  inp.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      calcCommitInlineEdit();
+      calcMoveSel(ev.shiftKey ? -1 : 1, 0);
+    } else if (ev.key === 'Tab') {
+      ev.preventDefault();
+      calcCommitInlineEdit();
+      calcMoveSel(0, ev.shiftKey ? -1 : 1);
+    } else if (ev.key === 'Escape') {
+      ev.preventDefault();
+      calcState.editing = false;
+      renderCalcGrid();
+      syncCalcFormulaBar();
+    }
+  });
+  inp.addEventListener('blur', () => {
+    if (calcState.editing) calcCommitInlineEdit();
+  });
+  td.appendChild(inp);
+  inp.focus();
+  if (initialChar === undefined) inp.select();
+}
+
+function calcCommitInlineEdit() {
+  const inp = document.getElementById('calc-inline-editor');
+  const sh = getActiveSheet();
+  calcState.editing = false;
+  if (!inp || !sh) return;
+  const k = cellKey(calcState.sel.r, calcState.sel.c);
+  const prev = (sh.cells && sh.cells[k] && sh.cells[k].v != null) ? String(sh.cells[k].v) : '';
+  const next = inp.value;
+  if (next !== prev) {
+    pushCalcUndo();
+    if (!sh.cells) sh.cells = {};
+    if (!sh.cells[k]) sh.cells[k] = {};
+    sh.cells[k].v = next;
+    saveCalcState();
+  }
+  renderCalcGrid();
+  syncCalcFormulaBar();
+  renderCalcStatusBar();
+}
+
+function calcFxInput() {
+  const sh = getActiveSheet();
+  const fx = document.getElementById('calc-fx-input');
+  if (!sh || !fx) return;
+  const k = cellKey(calcState.sel.r, calcState.sel.c);
+  if (!sh.cells) sh.cells = {};
+  if (!sh.cells[k]) sh.cells[k] = {};
+  sh.cells[k].v = fx.value;
+  renderCalcGrid();
+  renderCalcStatusBar();
+}
+
+function calcFxKeyDown(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    saveCalcState();
+    e.target.blur();
+    calcMoveSel(e.shiftKey ? -1 : 1, 0);
+  } else if (e.key === 'Escape') {
+    e.target.blur();
+    syncCalcFormulaBar();
+  }
+}
+
+function calcMoveSel(dr, dc) {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  const nr = Math.max(0, Math.min(sh.rows - 1, calcState.sel.r + dr));
+  const nc = Math.max(0, Math.min(sh.cols - 1, calcState.sel.c + dc));
+  calcState.sel = { r: nr, c: nc };
+  calcState.rangeEnd = { r: nr, c: nc };
+  renderCalcGrid();
+  syncCalcFormulaBar();
+  renderCalcStatusBar();
+}
+
+function calcGlobalKeyDown(e) {
+  const sec = document.getElementById('sec-calc');
+  if (!sec || !sec.classList.contains('active')) return;
+  const activeTag = (document.activeElement && document.activeElement.tagName) || '';
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); calcUndo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); calcRedo(); return; }
+  if (e.key === 'ArrowUp') { e.preventDefault(); calcMoveSel(-1, 0); return; }
+  if (e.key === 'ArrowDown') { e.preventDefault(); calcMoveSel(1, 0); return; }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); calcMoveSel(0, -1); return; }
+  if (e.key === 'ArrowRight') { e.preventDefault(); calcMoveSel(0, 1); return; }
+  if (e.key === 'Tab') { e.preventDefault(); calcMoveSel(0, e.shiftKey ? -1 : 1); return; }
+  if (e.key === 'Enter') { e.preventDefault(); calcStartEdit(calcState.sel.r, calcState.sel.c); return; }
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); calcClearSelection(); return; }
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    calcStartEdit(calcState.sel.r, calcState.sel.c, e.key);
+  }
+}
+
+function calcInsertFunc(fn) {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  const ns = getNormSelection();
+  const single = ns.r1 === ns.r2 && ns.c1 === ns.c2;
+  const fx = document.getElementById('calc-fx-input');
+  if (fn === 'IF') {
+    calcStartEdit(calcState.sel.r, calcState.sel.c, '=IF(A1>0,"Đạt","Chưa đạt")');
+    return;
+  }
+  if (!single) {
+    // Put formula one cell below the selection range
+    const targetR = Math.min(sh.rows - 1, ns.r2 + 1);
+    const targetC = ns.c1;
+    const rangeStr = `${cellKey(ns.r1, ns.c1)}:${cellKey(ns.r2, ns.c2)}`;
+    pushCalcUndo();
+    const tk = cellKey(targetR, targetC);
+    if (!sh.cells) sh.cells = {};
+    sh.cells[tk] = { ...(sh.cells[tk] || {}), v: `=${fn}(${rangeStr})`, s: { ...(sh.cells[tk] && sh.cells[tk].s || {}), bold: true } };
+    calcState.sel = { r: targetR, c: targetC };
+    calcState.rangeEnd = { r: targetR, c: targetC };
+    saveCalcState();
+    renderCalcAll();
+    showToast(`Đã chèn công thức =${fn}(${rangeStr}) tại ${tk}.`, 'ok');
+  } else {
+    calcStartEdit(calcState.sel.r, calcState.sel.c, `=${fn}(`);
+    if (fx) fx.value = `=${fn}(`;
+  }
+}
+
+function calcApplyStyle(mutator) {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  pushCalcUndo();
+  const ns = getNormSelection();
+  if (!sh.cells) sh.cells = {};
+  for (let r = ns.r1; r <= ns.r2; r++) {
+    for (let c = ns.c1; c <= ns.c2; c++) {
+      const k = cellKey(r, c);
+      if (!sh.cells[k]) sh.cells[k] = { v: '' };
+      if (!sh.cells[k].s) sh.cells[k].s = {};
+      mutator(sh.cells[k].s);
+    }
+  }
+  saveCalcState();
+  renderCalcGrid();
+  syncCalcFormulaBar();
+}
+
+function calcToggleStyle(prop) {
+  const sh = getActiveSheet();
+  const k = cellKey(calcState.sel.r, calcState.sel.c);
+  const cur = Boolean(sh && sh.cells && sh.cells[k] && sh.cells[k].s && sh.cells[k].s[prop]);
+  calcApplyStyle(s => { s[prop] = !cur; });
+}
+function calcSetAlign(align) { calcApplyStyle(s => { s.align = align; }); }
+function calcSetNumFmt(fmt) { calcApplyStyle(s => { s.fmt = fmt; }); }
+function calcSetBg(bg) {
+  if (!bg) return;
+  calcApplyStyle(s => { s.bg = bg; });
+  const el = document.getElementById('calc-bg-fmt');
+  if (el) el.value = '';
+}
+
+function calcClearSelection() {
+  const sh = getActiveSheet();
+  if (!sh || !sh.cells) return;
+  pushCalcUndo();
+  const ns = getNormSelection();
+  for (let r = ns.r1; r <= ns.r2; r++) {
+    for (let c = ns.c1; c <= ns.c2; c++) {
+      const k = cellKey(r, c);
+      if (sh.cells[k]) sh.cells[k].v = '';
+    }
+  }
+  saveCalcState();
+  renderCalcAll();
+}
+
+function calcAddRow() {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  pushCalcUndo();
+  sh.rows = Math.min(100, sh.rows + 1);
+  saveCalcState();
+  renderCalcGrid();
+}
+function calcAddCol() {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  pushCalcUndo();
+  sh.cols = Math.min(26, sh.cols + 1);
+  saveCalcState();
+  renderCalcGrid();
+}
+function calcDeleteCurrentRow() {
+  const sh = getActiveSheet();
+  if (!sh || sh.rows <= 2) return;
+  pushCalcUndo();
+  const delR = calcState.sel.r;
+  const newCells = {};
+  Object.keys(sh.cells || {}).forEach(k => {
+    const p = parseCellRef(k);
+    if (!p || p.r === delR) return;
+    if (p.r < delR) newCells[k] = sh.cells[k];
+    else newCells[cellKey(p.r - 1, p.c)] = sh.cells[k];
+  });
+  sh.cells = newCells;
+  sh.rows = Math.max(1, sh.rows - 1);
+  calcState.sel.r = Math.min(calcState.sel.r, sh.rows - 1);
+  calcState.rangeEnd = { ...calcState.sel };
+  saveCalcState();
+  renderCalcAll();
+}
+
+function calcAddSheet() {
+  const id = 'sh_' + Date.now();
+  const name = `Trang ${calcState.sheets.length + 1}`;
+  calcState.sheets.push({ id, name, rows: 25, cols: 10, colWidths: {}, cells: {} });
+  calcSwitchSheet(id);
+  showToast(`Đã tạo trang tính "${name}".`, 'ok');
+}
+function calcRenameSheet() {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  const modal = document.getElementById('calc-rename-modal');
+  if (modal) {
+    document.getElementById('calc-rename-input').value = sh.name;
+    modal.classList.add('open');
+  }
+}
+function calcConfirmRenameSheet() {
+  const sh = getActiveSheet();
+  const val = (document.getElementById('calc-rename-input').value || '').trim();
+  if (sh && val) {
+    sh.name = val;
+    saveCalcState();
+    renderCalcSheetTabs();
+    showToast('Đã đổi tên trang tính.', 'ok');
+  }
+  closeModal('calc-rename-modal');
+}
+function calcDuplicateSheet() {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  const copy = JSON.parse(JSON.stringify(sh));
+  copy.id = 'sh_' + Date.now();
+  copy.name = sh.name + ' (Bản sao)';
+  calcState.sheets.push(copy);
+  calcSwitchSheet(copy.id);
+  showToast('Đã nhân bản trang tính.', 'ok');
+}
+function calcDeleteSheet() {
+  if (calcState.sheets.length <= 1) { showToast('Phải giữ lại ít nhất 1 trang tính.', 'warn'); return; }
+  const idx = calcState.sheets.findIndex(s => s.id === calcState.activeSheetId);
+  if (idx === -1) return;
+  calcState.sheets.splice(idx, 1);
+  calcState.activeSheetId = calcState.sheets[Math.max(0, idx - 1)].id;
+  saveCalcState();
+  renderCalcAll();
+  showToast('Đã xóa trang tính.', 'ok');
+}
+
+function calcExportCsv() {
+  const sh = getActiveSheet();
+  if (!sh) return;
+  calcEvalCache = {};
+  const lines = [];
+  for (let r = 0; r < sh.rows; r++) {
+    const row = [];
+    for (let c = 0; c < sh.cols; c++) {
+      const v = evalCalcCell(sh, cellKey(r, c));
+      const s = v == null ? '' : String(v);
+      row.push(/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+    }
+    lines.push(row.join(','));
+  }
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${sh.name.replace(/[^\w\u00C0-\u024F\u1EA0-\u1EF9-]+/g, '_')}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Đã xuất file CSV.', 'ok');
+}
+
+function calcImportCsvPrompt() {
+  const el = document.getElementById('calc-csv-file');
+  if (el) { el.value = ''; el.click(); }
+}
+function calcHandleCsvFile(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const text = String(ev.target.result || '').replace(/^\uFEFF/, '');
+    const lines = text.split(/\r?\n/);
+    const sh = getActiveSheet();
+    if (!sh) return;
+    pushCalcUndo();
+    const cells = {};
+    let maxCols = sh.cols;
+    lines.forEach((line, r) => {
+      if (r >= 100) return;
+      const cols = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"' && line[i + 1] === '"' && inQ) { cur += '"'; i++; }
+        else if (ch === '"') { inQ = !inQ; }
+        else if (ch === ',' && !inQ) { cols.push(cur); cur = ''; }
+        else { cur += ch; }
+      }
+      cols.push(cur);
+      if (cols.length > maxCols) maxCols = Math.min(26, cols.length);
+      cols.forEach((val, c) => {
+        if (c < 26 && val !== '') cells[cellKey(r, c)] = { v: val };
+      });
+    });
+    sh.rows = Math.max(sh.rows, Math.min(100, lines.length + 2));
+    sh.cols = maxCols;
+    sh.cells = cells;
+    saveCalcState();
+    renderCalcAll();
+    showToast(`Đã nhập ${lines.length} dòng từ CSV.`, 'ok');
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function calcPrintSheet() {
+  document.body.classList.add('printing-calc');
+  try { window.print(); } finally {
+    setTimeout(() => document.body.classList.remove('printing-calc'), 400);
+  }
+}
+
 </script>
 </body>
 </html>
