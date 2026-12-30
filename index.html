@@ -15977,5 +15977,128 @@ function calcPrintSheet() {
 }
 
 </script>
+  <div id="sync-bar" style="position:fixed;right:12px;bottom:12px;background:#111;color:#fff;padding:6px 10px;border-radius:6px;font-size:13px;z-index:9999;">
+  Đang kết nối...
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDOLQqRs0VupHx6TNvSixwfmUE4ZJYyE1M",
+    authDomain: "buivannhanhat.firebaseapp.com",
+    databaseURL: "https://buivannhanhat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "buivannhanhat",
+    storageBucket: "buivannhanhat.firebasestorage.app",
+    messagingSenderId: "323929212355",
+    appId: "1:323929212355:web:26287c136894daadfca976"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const docRef = ref(db, "shared_doc/v1");
+
+  // Đổi "editable-area" thành id vùng nội dung bạn muốn cho mọi người sửa
+  const target = document.getElementById("editable-area");
+  const bar = document.getElementById("sync-bar");
+
+  let typing = false;
+  let timer = null;
+
+  if (target) {
+    target.setAttribute("contenteditable", "true");
+
+    onValue(docRef, (snap) => {
+      const val = snap.val();
+      if (val !== null && !typing && target.innerHTML !== val) {
+        target.innerHTML = val;
+      }
+      bar.textContent = "Đã đồng bộ";
+    }, (err) => {
+      bar.textContent = "Lỗi đọc: " + err.message;
+    });
+
+    target.addEventListener("input", () => {
+      typing = true;
+      bar.textContent = "Đang lưu...";
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        try {
+          await set(docRef, target.innerHTML);
+          bar.textContent = "Đã lưu tự động";
+        } catch (err) {
+          bar.textContent = "Lỗi lưu: " + err.message;
+        } finally {
+          typing = false;
+        }
+      }, 600);
+    });
+  } else {
+    bar.textContent = "Chưa tìm thấy #editable-area";
+  }
+</script>
+  <div id="sync-bar" style="position:fixed;right:12px;bottom:12px;background:#111;color:#fff;padding:6px 10px;border-radius:6px;font-size:13px;z-index:9999;">
+  Đang kết nối...
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDOLQqRs0VupHx6TNvSixwfmUE4ZJYyE1M",
+    authDomain: "buivannhanhat.firebaseapp.com",
+    databaseURL: "https://buivannhanhat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "buivannhanhat",
+    storageBucket: "buivannhanhat.firebasestorage.app",
+    messagingSenderId: "323929212355",
+    appId: "1:323929212355:web:26287c136894daadfca976"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const docRef = ref(db, "shared_doc/v1");
+
+  // Đổi "editable-area" thành id vùng nội dung bạn muốn cho mọi người sửa
+  const target = document.getElementById("editable-area");
+  const bar = document.getElementById("sync-bar");
+
+  let typing = false;
+  let timer = null;
+
+  if (target) {
+    target.setAttribute("contenteditable", "true");
+
+    onValue(docRef, (snap) => {
+      const val = snap.val();
+      if (val !== null && !typing && target.innerHTML !== val) {
+        target.innerHTML = val;
+      }
+      bar.textContent = "Đã đồng bộ";
+    }, (err) => {
+      bar.textContent = "Lỗi đọc: " + err.message;
+    });
+
+    target.addEventListener("input", () => {
+      typing = true;
+      bar.textContent = "Đang lưu...";
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        try {
+          await set(docRef, target.innerHTML);
+          bar.textContent = "Đã lưu tự động";
+        } catch (err) {
+          bar.textContent = "Lỗi lưu: " + err.message;
+        } finally {
+          typing = false;
+        }
+      }, 600);
+    });
+  } else {
+    bar.textContent = "Chưa tìm thấy #editable-area";
+  }
+</script>
+  
 </body>
 </html>
