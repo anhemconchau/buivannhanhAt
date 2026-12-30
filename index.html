@@ -16183,46 +16183,94 @@ function calcPrintSheet() {
   initAutoSync();
 })();
 </script>
-'<button type="button" onclick="window._removeNewsAttachment(' + idx + ')" style="background:#b91c1c;color:#fff;border:none;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:12px;">Xóa</button></div>';
-    }).join('');
-  }
-
-  window._removeNewsAttachment = function(idx) { currentAttachments.splice(idx, 1); renderFormAttachments(); };
-  window._addNewsMediaLink = function() {
-    const input = document.getElementById('nf-media-link-input');
-    if (!input || !input.value.trim()) return;
-    currentAttachments.push(parseEmbedLink(input.value));
-    input.value = '';
-    renderFormAttachments();
-  };mediaContainer.style.cssText = 'margin-top:16px;padding-top:12px;border-top:1px solid #e5dccb;';
-          const metaEl = document.getElementById('nv-meta');
-          if (metaEl && metaEl.parentNode) metaEl.parentNode.appendChild(mediaContainer);
-        }
-        if (!post || !Array.isArray(post.attachments) || !post.attachments.length) {
-          mediaContainer.innerHTML = '';
-          return;
-        }
-        mediaContainer.innerHTML = post.attachments.map(att => {
-          if (att.type === 'image') {
-            return '<div style="margin-bottom:12px;"><img src="' + att.url + '" alt="' + att.name + '" style="max-width:100%;border-radius:8px;border:1px solid #ddd;display:block;"></div>';
-          }
-          if (att.type === 'video') {
-            return '<div style="margin-bottom:12px;"><video src="' + att.url + '" controls style="max-width:100%;border-radius:8px;background:#000;"></video><div style="font-size:12px;color:#666;margin-top:2px;">🎬 ' + att.name + '</div></div>';
-          }
-          if (att.type === 'embed_video' || att.type === 'embed_drive') {
-            return '<div style="margin-bottom:12px;"><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;border:1px solid #ddd;"><iframe src="' + att.url + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div><div style="font-size:12px;color:#666;margin-top:4px;">🎬 ' + att.name + '</div></div>';
-          }
-          if (att.type === 'file') {
-            return '<div style="margin-bottom:8px;"><a href="' + att.url + '" download="' + att.name + '" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#f3ead8;color:#5c3a16;border:1px solid #cbb68d;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;">📥 Tải tệp đính kèm: ' + att.name + '</a></div>';
-          }
-          return '<div style="margin-bottom:8px;"><a href="' + att.url + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#f3ead8;color:#5c3a16;border:1px solid #cbb68d;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;">🔗 Mở liên kết đính kèm: ' + att.name + '</a></div>';
-        }).join('');
+<script>
+(function() {
+  let atts = [];
+  function compressImg(f) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > 960) { h = Math.round(h * 960 / w); w = 960; }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          res(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.onerror = rej; img.src = e.target.result;
       };
-      window.openNewsViewModal._hooked = true;
-    }
+      r.onerror = rej; r.readAsDataURL(f);
+    });
   }
-
-  setInterval(hookNewsFunctions, 500);
+  function parseLink(u) {
+    u = u.trim();
+    const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (yt) return { type: 'embed', name: 'Video YouTube', url: 'https://youtube.com' + yt[1] };
+    const gd = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (gd) return { type: 'embed', name: 'Tệp / Video Google Drive', url: 'https://google.com' + gd[1] + '/preview' };
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(u)) return { type: 'video', name: 'Video', url: u };
+    if (/\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(u)) return { type: 'image', name: 'Hình ảnh', url: u };
+    return { type: 'link', name: u, url: u };
+  }function renderAtts() {
+    const el = document.getElementById('nf-att-list');
+    if (el) el.innerHTML = atts.map((a, i) => '<div style="display:flex;justify-content:space-between;align-items:center;background:#f8f5ee;border:1px solid #d8cbb3;border-radius:6px;padding:5px 10px;margin-top:6px;font-size:13px;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80%;">📎 ' + a.name + '</span><button type="button" onclick="window._delAtt(' + i + ')" style="background:#b91c1c;color:#fff;border:none;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:12px;">Xóa</button></div>').join('');
+  }
+  window._delAtt = i => { atts.splice(i, 1); renderAtts(); };
+  window._addAttLink = () => { const inp = document.getElementById('nf-att-link'); if (inp && inp.value.trim()) { atts.push(parseLink(inp.value)); inp.value = ''; renderAtts(); } };
+  async function onPickFiles(e) {
+    const st = document.getElementById('nf-att-st');
+    for (const f of Array.from(e.target.files || [])) {
+      if (st) st.textContent = '⏳ Đang tải: ' + f.name + '...';
+      if (f.type.startsWith('image/')) atts.push({ type: 'image', name: f.name, url: await compressImg(f) });
+      else if (f.size <= 650 * 1024) {
+        const d = await new Promise((res, rej) => { const r = new FileReader(); r.onload = ev => res(ev.target.result); r.onerror = rej; r.readAsDataURL(f); });
+        atts.push({ type: f.type.startsWith('video/') ? 'video' : 'file', name: f.name, url: d });
+      } else alert('Tệp "' + f.name + '" > 650KB. Hãy tải lên Google Drive hoặc YouTube rồi dán link vào ô bên dưới nhé!');
+      renderAtts();
+    }
+    if (st) st.textContent = ''; e.target.value = '';
+  }function injectUI() {
+    if (document.getElementById('nf-media-box')) return;
+    const area = document.getElementById('nf-content') || Array.from(document.querySelectorAll('textarea')).find(t => (t.placeholder || '').includes('Nội dung'));
+    if (!area || !area.parentNode) return;
+    const box = document.createElement('div'); box.id = 'nf-media-box';
+    box.style.cssText = 'margin:12px 0;padding:10px;border:1px dashed #b89b6a;border-radius:8px;background:#fcfaf5;';
+    box.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;"><span style="font-weight:600;font-size:13px;color:#5c3a16;">📎 Đính kèm Ảnh, Video, Tài liệu:</span><label style="background:#7c4d1e;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;">+ Chọn Ảnh / File<input type="file" id="nf-att-file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" style="display:none;"></label></div><div style="display:flex;gap:6px;margin-top:8px;"><input type="text" id="nf-att-link" placeholder="Hoặc dán link YouTube, Google Drive..." style="flex:1;padding:6px 10px;border:1px solid #d4c4a8;border-radius:6px;font-size:13px;"><button type="button" onclick="window._addAttLink()" style="background:#9a6b32;color:#fff;border:none;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px;">Thêm link</button></div><div id="nf-att-st" style="font-size:12px;color:#b45309;margin-top:4px;"></div><div id="nf-att-list"></div>';
+    area.parentNode.insertBefore(box, area.nextSibling);
+    document.getElementById('nf-att-file').addEventListener('change', onPickFiles);
+  }setInterval(() => {
+    injectUI();
+    if (typeof window.openNewsModal === 'function' && !window.openNewsModal._ok) {
+      const o = window.openNewsModal;
+      window.openNewsModal = function(id) { o.apply(this, arguments); setTimeout(injectUI, 50); const p = (id && typeof newsState !== 'undefined') ? newsState.posts.find(x => x.id === id) : null; atts = (p && Array.isArray(p.attachments)) ? JSON.parse(JSON.stringify(p.attachments)) : []; setTimeout(renderAtts, 60); };
+      window.openNewsModal._ok = true;
+    }
+    if (typeof window.saveNewsState === 'function' && !window.saveNewsState._ok) {
+      const s = window.saveNewsState;
+      window.saveNewsState = function() {
+        if (typeof newsState !== 'undefined' && Array.isArray(newsState.posts)) {
+          const eid = (document.getElementById('nf-id') || {}).value || '';
+          if (eid) { const p = newsState.posts.find(x => x.id === eid); if (p) p.attachments = JSON.parse(JSON.stringify(atts)); }
+          else if (newsState.posts.length > 0 && atts.length > 0 && !newsState.posts[0].attachments) newsState.posts[0].attachments = JSON.parse(JSON.stringify(atts));
+        }
+        s.apply(this, arguments);
+        if (typeof window.safeSet === 'function' && typeof STORAGE_KEY !== 'undefined') { try { const c = localStorage.getItem(STORAGE_KEY); if (c) window.safeSet(STORAGE_KEY, c); } catch (e) {} }
+      };
+      window.saveNewsState._ok = true;
+    }if (typeof window.openNewsViewModal === 'function' && !window.openNewsViewModal._ok) {
+      const v = window.openNewsViewModal;
+      window.openNewsViewModal = function(id) {
+        v.apply(this, arguments);
+        if (typeof newsState === 'undefined') return;
+        const p = newsState.posts.find(x => x.id === id);
+        let box = document.getElementById('nv-att-box');
+        if (!box) { box = document.createElement('div'); box.id = 'nv-att-box'; box.style.cssText = 'margin-top:16px;padding-top:12px;border-top:1px solid #e5dccb;'; const m = document.getElementById('nv-meta'); if (m && m.parentNode) m.parentNode.appendChild(box); }
+        box.innerHTML = (!p || !Array.isArray(p.attachments)) ? '' : p.attachments.map(a => a.type === 'image' ? '<div style="margin-bottom:12px;"><img src="' + a.url + '" style="max-width:100%;border-radius:8px;display:block;"></div>' : a.type === 'video' ? '<div style="margin-bottom:12px;"><video src="' + a.url + '" controls style="max-width:100%;border-radius:8px;"></video></div>' : a.type === 'embed' ? '<div style="margin-bottom:12px;position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;"><iframe src="' + a.url + '" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allowfullscreen></iframe></div>' : '<div style="margin-bottom:8px;"><a href="' + a.url + '" ' + (a.type === 'file' ? 'download="' + a.name + '"' : 'target="_blank" rel="noopener"') + ' style="display:inline-block;padding:8px 12px;background:#f3ead8;color:#5c3a16;border:1px solid #cbb68d;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;">📎 ' + a.name + '</a></div>').join('');
+      };
+      window.openNewsViewModal._ok = true;
+    }
+  }, 500);
 })();
 </script>
 </body>
