@@ -16102,7 +16102,7 @@ function calcPrintSheet() {
 </script>
  <style>
 @media (max-width: 768px) {
-  header, nav, .top-actions, .header-buttons, div:has(> button) {
+  header, nav, .top-actions, .header-buttons, div:has(> button) 
     flex-wrap: wrap !important;
   }
   input[type="text"], textarea {
@@ -16112,6 +16112,16 @@ function calcPrintSheet() {
     font-size: 14px !important;
   }
 }
+</style>
+  <style>
+  #sync-bar,
+  div[style*="position:fixed"][style*="bottom:12px"],
+  div[style*="position: fixed"][style*="bottom: 12px"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
 </style> 
 </body>
 </html>
