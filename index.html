@@ -14678,6 +14678,21 @@ function saveNewsState() {
       posts: newsState.posts,
       likedIds: newsState.likedIds
     }));
+    const raw = JSON.stringify({
+        posts: newsState.posts,
+        likedIds: newsState.likedIds
+      });
+      try {
+        const db = window.ensureFirebaseDb?.();
+        if (db && typeof db.collection === "function") {
+          db.collection("shared_doc").doc("news").set({
+            raw,
+            updatedAt: Date.now()
+          }).catch((err) => console.error("[Đồng bộ Gia Phả] Lỗi ghi news:", err));
+        }
+      } catch (err) {
+        console.error("[Đồng bộ Gia Phả] Lỗi gọi Firestore:", err);
+      }
   } catch (e) {}
 }
 
