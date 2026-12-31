@@ -15984,7 +15984,7 @@ function calcPrintSheet() {
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getDatabase, ref, set,get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDOLQqRs0VupHx6TNvSixwfmUE4ZJYyE1M",
@@ -16019,6 +16019,50 @@ function calcPrintSheet() {
     }, (err) => {
       bar.textContent = "Lỗi đọc: " + err.message;
     });
+    const NEWS_KEY = "giapha_buivan_news_v1";
+const newsRef = ref(db, "shared_doc/v1/news");
+
+function pushNewsToCloud() {
+  const raw = localStorage.getItem(NEWS_KEY);
+  if (!raw) return;
+  try {
+    set(newsRef, JSON.parse(raw));
+  } catch (e) {}
+}
+
+onValue(newsRef, (snap) => {
+  const cloudNews = snap.val();
+  if (!cloudNews) return;
+  const cloudStr = JSON.stringify(cloudNews);
+  if (localStorage.getItem(NEWS_KEY) !== cloudStr) {
+    localStorage.setItem(NEWS_KEY, cloudStr);
+    if (typeof renderNews === "function") renderNews();
+    if (typeof renderNewsTab === "function") renderNewsTab();
+  }
+});
+
+window.addEventListener("storage", (e) => {
+  if (e.key === NEWS_KEY && e.newValue) {
+    try { set(newsRef, JSON.parse(e.newValue)); } catch (e) {}
+  }
+});
+
+const _origSetItem = localStorage.setItem.bind(localStorage);
+localStorage.setItem = function (k, v) {
+  _origSetItem(k, v);
+  if (k === NEWS_KEY) {
+    clearTimeout(window._newsSyncTimer);
+    window._newsSyncTimer = setTimeout(() => {
+      try { set(newsRef, JSON.parse(v)); } catch (e) {}
+    }, 300);
+  }
+};
+
+get(newsRef).then((snap) => {
+  if (!snap.exists() && localStorage.getItem(NEWS_KEY)) {
+    pushNewsToCloud();
+  }
+});
 
     target.addEventListener("input", () => {
       typing = true;
