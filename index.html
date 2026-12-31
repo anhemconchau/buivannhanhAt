@@ -14667,6 +14667,25 @@ function loadNewsState() {
         return;
       }
     }
+    (() => {
+  try {
+    const db = window.ensureFirebaseDb?.();
+    if (!db || typeof db.collection !== "function") return;
+    db.collection("shared_doc").doc("news").get().then((doc) => {
+      if (!doc.exists) return;
+      const data = doc.data() || {};
+      if (typeof data.raw !== "string") return;
+      const currentRaw = localStorage.getItem(NEWS_STORAGE_KEY);
+      if (data.raw !== currentRaw) {
+        localStorage.setItem(NEWS_STORAGE_KEY, data.raw);
+        if (typeof loadNewsState === "function") loadNewsState();
+        if (typeof renderNews === "function") renderNews();
+      }
+    }).catch((err) => console.error("[Đồng bộ Gia Phả] Lỗi đọc news:", err));
+  } catch (err) {
+    console.error("[Đồng bộ Gia Phả] Lỗi gọi đọc Firestore:", err);
+  }
+})();
   } catch (e) {}
   newsState.posts = getDefaultNewsPosts();
   newsState.likedIds = [];
